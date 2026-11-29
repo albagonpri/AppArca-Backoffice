@@ -1,0 +1,116 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-top: 1px solid #EEF2F7;
+  background: #FFFFFF;
+  flex-wrap: wrap;
+}
+
+.pagination__info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.pagination__size-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination__size-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.pagination__select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pagination__select:focus {
+  border-color: var(--accent);
+}
+
+.pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagination__numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pagination__btn,
+.pagination__number {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 36px;
+  text-align: center;
+}
+
+.pagination__btn:hover:not(:disabled),
+.pagination__number:hover:not(:disabled) {
+  border-color: var(--accent);
+  background-color: #F8FAFC;
+  transform: translateY(-1px);
+}
+
+.pagination__btn:disabled,
+.pagination__number:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.pagination__number.active {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: #FFFFFF;
+  cursor: default;
+  opacity: 1;
+}
+
+.pagination__ellipsis {
+  padding: 0 4px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .pagination__info {
+    justify-content: space-between;
+  }
+  .pagination__controls {
+    justify-content: center;
+  }
+}
