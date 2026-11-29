@@ -52,7 +52,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
     if (plaza) {
       setTitulo(plaza.titulo || '');
       setDescripcion(plaza.descripcion || '');
-      setPrecioHora(plaza.precioHora ?? 0);
+      setPrecioHora(Number(plaza.modalidadAlquiler === "MENSUAL" ? plaza.precioMensual : plaza.precioHora));
       setLargo(plaza.largo ?? 0);
       setAncho(plaza.ancho ?? 0);
       setDisponible(plaza.disponible ?? true);
@@ -87,7 +87,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
     const payload: ActualizarPlazaRequest = {
       titulo: titulo.trim(),
       descripcion: descripcion.trim() || null,
-      precioHora: Number(precioHora),
+      ...(plaza.modalidadAlquiler === "MENSUAL" ? {precioMensual: precioHora} : {precioHora}),
       largo: Number(largo),
       ancho: Number(ancho),
       disponible,
@@ -176,7 +176,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
 
           <div className="form-field">
             <label className="form-label" htmlFor="plaza-precio">
-              Precio (€/hora)
+              Precio (/{plaza?.modalidadAlquiler === "MENSUAL" ? "mes" : "hora"})
             </label>
             <input
               id="plaza-precio"

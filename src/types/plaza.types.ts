@@ -27,7 +27,10 @@ export interface Plaza {
   direccion: string;
   latitud: number;
   longitud: number;
-  precioHora: number;
+  garajeId: number;
+  modalidadAlquiler: 'HORAS' | 'MENSUAL';
+  precioMensual: string | null;
+  precioHora: number | null;
   largo: number;
   ancho: number;
   entradaDificil: boolean;
@@ -43,6 +46,7 @@ export interface ActualizarPlazaRequest {
   titulo?: string;
   descripcion?: string | null;
   precioHora?: number;
+  precioMensual?: number;
   largo?: number;
   ancho?: number;
   disponible?: boolean;

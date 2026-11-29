@@ -89,7 +89,7 @@ export const PlazaList: React.FC<PlazaListProps> = ({
                   <div className="item-field">
                     <span className="item-field-label">Precio</span>
                     <span className="item-field-value">
-                      {p.precioHora.toFixed(2)} €/h
+                      {p.modalidadAlquiler === 'MENSUAL' ? Number(p.precioMensual).toFixed(2) + ' €/mes' : p.precioHora?.toFixed(2) + ' €/h'}
                     </span>
                   </div>
 
