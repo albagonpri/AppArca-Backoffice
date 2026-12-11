@@ -133,6 +133,7 @@ button, input, select, textarea {
 }
 
 .form-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -328,6 +329,8 @@ button, input, select, textarea {
 
 .item-card-top {
   display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -412,5 +415,25 @@ button, input, select, textarea {
   .page-form-col {
     position: static;
     top: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container,
+  .list-items {
+    padding: 12px;
+  }
+
+  .form-card,
+  .list-header,
+  .list-toolbar,
+  .pagination {
+    padding: 16px;
+  }
+
+  .list-header,
+  .list-toolbar,
+  .pagination__info {
+    flex-wrap: wrap;
   }
 }

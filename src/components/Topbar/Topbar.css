@@ -142,8 +142,29 @@
   }
   .topbar__nav {
     justify-content: center;
+    flex-wrap: wrap;
   }
   .topbar__user {
     justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    position: static;
+  }
+
+  .topbar__container {
+    padding-inline: 12px;
+  }
+
+  .topbar__link {
+    padding-inline: 10px;
+  }
+
+  .topbar__user-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
