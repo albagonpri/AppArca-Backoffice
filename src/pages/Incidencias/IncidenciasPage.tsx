@@ -25,7 +25,8 @@ const acciones: Record<string, string> = {
   DESESTIMADA: 'Desestimar denuncia',
   BLOQUEAR: 'Bloquear usuario',
   DESBLOQUEAR: 'Desbloquear usuario',
-  DESACTIVAR: 'Desactivar plaza',
+  DESACTIVAR: 'Suspender plaza',
+  LEVANTAR_SUSPENSION: 'Levantar suspensión',
   INVALIDAR: 'Invalidar PIN y QR',
 };
 interface Persona {
@@ -39,6 +40,7 @@ interface Plaza {
   titulo: string;
   direccion: string;
   disponible: boolean;
+  suspendidaEn: string | null;
   propietario: Persona;
 }
 interface Reserva {
@@ -121,10 +123,11 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
   if (abierta) {
     if (ficha.estado === 'PENDIENTE') opciones.push('EN_REVISION');
     if (denunciado && !denunciado.bloqueadoEn) opciones.push('BLOQUEAR');
-    if (plaza?.disponible) opciones.push('DESACTIVAR');
+    if (plaza && !plaza.suspendidaEn) opciones.push('DESACTIVAR');
     if (credencial?.revocable) opciones.push('INVALIDAR');
     opciones.push('RESUELTA', 'DESESTIMADA');
   }
+  if (plaza?.suspendidaEn) opciones.push('LEVANTAR_SUSPENSION');
   if (denunciado?.bloqueadoEn) opciones.push('DESBLOQUEAR');
   return (
     <article className="form-card incidencia-ficha">
@@ -144,7 +147,7 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
       {plaza && (
         <p>
           Plaza #{plaza.id} · {plaza.titulo} · {plaza.direccion} ·{' '}
-          {plaza.disponible ? 'Disponible' : 'Inactiva'} · Propietario{' '}
+          {plaza.suspendidaEn ? 'Suspendida desde ' + fecha(plaza.suspendidaEn) : plaza.disponible ? 'Disponible' : 'Inactiva'} · Propietario{' '}
           {plaza.propietario.nombre}
         </p>
       )}
