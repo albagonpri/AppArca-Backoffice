@@ -1,3 +1,4 @@
+import { IncidenciasPage } from './pages/Incidencias/IncidenciasPage.js';
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.js';
@@ -34,6 +35,7 @@ export const App: React.FC = () => {
               <Route path="/usuarios" element={<UsuariosPage />} />
               <Route path="/plazas" element={<PlazasPage />} />
               <Route path="/reservas" element={<ReservasPage />} />
+              <Route path="/incidencias" element={<IncidenciasPage />} />
               <Route path="/resenas" element={<ResenasPage />} />
             </Route>
           </Route>

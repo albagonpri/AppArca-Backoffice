@@ -134,7 +134,7 @@
   border-color: #FFFFFF;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1120px) {
   .topbar__container {
     flex-direction: column;
     align-items: stretch;
@@ -168,3 +168,6 @@
     overflow-wrap: anywhere;
   }
 }
+
+.topbar__link { gap: .35rem; }
+.topbar__nav { flex-wrap: wrap; }

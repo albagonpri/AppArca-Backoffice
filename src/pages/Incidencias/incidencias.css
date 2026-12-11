@@ -1,0 +1,10 @@
+.incidencia-filtros { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 11rem),1fr)); align-items:end; gap:12px; margin:16px 0; }
+.incidencias .item-card { display:grid; gap:5px; text-align:left; font:inherit; color:inherit; }
+.incidencias .page-layout > *, .incidencias .item-card { min-width:0; overflow-wrap:anywhere; }
+.incidencia-ficha { display:grid; gap:16px; }
+.incidencia-texto { white-space:pre-wrap; }
+.incidencia-ficha section { padding-top:12px; border-top:1px solid var(--border); }
+@media (max-width:1080px) {
+  .incidencias .page-layout { grid-template-columns:minmax(0,1fr); }
+  .incidencias .list-card { min-height:0; max-height:40dvh; overflow:auto; }
+}
