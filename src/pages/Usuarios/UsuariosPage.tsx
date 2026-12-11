@@ -1,3 +1,4 @@
+import { BloqueoUsuario } from "./components/BloqueoUsuario.js";
 import React, { useEffect, useState } from "react";
 import { usuariosService } from "../../services/usuarios.service.js";
 import type { Usuario, ActualizarUsuarioRequest } from "../../types/usuario.types.js";
@@ -114,6 +115,7 @@ export const UsuariosPage: React.FC = () => {
             onDelete={handleDelete}
             onCancel={handleCancel}
           />
+          {selectedUsuario && <BloqueoUsuario key={selectedUsuario.id} id={selectedUsuario.id} />}
         </aside>
 
         <section className="page-list-col">
