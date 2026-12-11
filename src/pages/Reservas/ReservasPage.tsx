@@ -1,3 +1,4 @@
+import { CredencialReserva } from "./components/CredencialReserva.js";
 import React, { useEffect, useState } from "react";
 import { reservasService } from "../../services/reservas.service.js";
 import type { Reserva, EstadoReserva } from "../../types/reserva.types.js";
@@ -114,6 +115,7 @@ export const ReservasPage: React.FC = () => {
             onDelete={handleDelete}
             onCancel={handleCancel}
           />
+          {selectedReserva && <CredencialReserva key={`${selectedReserva.id}-${selectedReserva.estado}`} id={selectedReserva.id} />}
         </aside>
 
         <section className="page-list-col">
