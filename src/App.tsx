@@ -8,6 +8,8 @@ import { UsuariosPage } from './pages/Usuarios/UsuariosPage.js';
 import { PlazasPage } from './pages/Plazas/PlazasPage.js';
 import { ReservasPage } from './pages/Reservas/ReservasPage.js';
 
+import { ResenasPage } from './pages/Resenas/ResenasPage.js';
+
 const MainLayout: React.FC = () => {
   return (
     <>
@@ -32,6 +34,7 @@ export const App: React.FC = () => {
               <Route path="/usuarios" element={<UsuariosPage />} />
               <Route path="/plazas" element={<PlazasPage />} />
               <Route path="/reservas" element={<ReservasPage />} />
+              <Route path="/resenas" element={<ResenasPage />} />
             </Route>
           </Route>
 

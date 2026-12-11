@@ -42,6 +42,9 @@ export const Topbar: React.FC = () => {
           >
             Reservas
           </NavLink>
+          <NavLink to="/resenas" className={({ isActive }) => `topbar__link ${isActive ? 'active' : ''}`}>
+            Reseñas
+          </NavLink>
         </nav>
 
         <div className="topbar__user">
