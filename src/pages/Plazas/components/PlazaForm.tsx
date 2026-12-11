@@ -264,7 +264,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
               <span className="form-label" style={{ marginBottom: '8px', display: 'block' }}>
                 Dificultades de entrada existentes:
               </span>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '8px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))', gap: '8px' }}>
                 {TODAS_DIFICULTADES.map((d) => (
                   <label key={d.value} className="form-checkbox-label" style={{ fontSize: '0.85rem' }}>
                     <input
