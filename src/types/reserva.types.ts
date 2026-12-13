@@ -4,6 +4,7 @@ import type { Usuario } from './usuario.types.js';
 export type EstadoReserva = 'PENDIENTE' | 'CONFIRMADA' | 'CANCELADA' | 'COMPLETADA';
 
 export interface Reserva {
+  requierePago?: boolean;
   id: number;
   usuarioId: number;
   usuario?: Usuario;

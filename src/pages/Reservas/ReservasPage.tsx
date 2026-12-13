@@ -105,7 +105,7 @@ export const ReservasPage: React.FC = () => {
     <div className="page-container">
       <div className="page-layout">
         <aside className="page-form-col">
-          <ReservaForm
+          {selectedReserva?.requierePago ? <p className="item-card">Reserva con pago. Consulta su estado en Pagos.</p> : <ReservaForm
             reserva={selectedReserva}
             isSaving={isSaving}
             isDeleting={isDeleting}
@@ -114,7 +114,7 @@ export const ReservasPage: React.FC = () => {
             onSaveEstado={handleSaveEstado}
             onDelete={handleDelete}
             onCancel={handleCancel}
-          />
+          />}
           {selectedReserva && <CredencialReserva key={`${selectedReserva.id}-${selectedReserva.estado}`} id={selectedReserva.id} />}
         </aside>
 
