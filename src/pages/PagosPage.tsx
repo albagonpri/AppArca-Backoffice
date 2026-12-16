@@ -9,6 +9,7 @@ interface Pago {
   reservaId: number;
   centimos: number;
   creado: string;
+  cobrado: string | null;
   estado: string;
   proveedor: string;
   prueba: boolean;
@@ -44,6 +45,7 @@ const estados = [
   "EXPIRADO",
   "REEMBOLSO_PENDIENTE",
   "REEMBOLSADO",
+  "REEMBOLSADO_PARCIAL",
   "REVISION",
 ];
 
@@ -75,7 +77,7 @@ export function PagosPage() {
     if (
       !window.confirm(
         "¿Solicitar a Stripe la devolución de prueba de " +
-          euros(p.centimos) +
+          euros(p.centimos - p.devuelto) +
           " de la reserva #" +
           p.reservaId +
           "? Se registrará tu intervención.",
@@ -164,77 +166,91 @@ export function PagosPage() {
           <p className="empty-state">No hay pagos con estos filtros.</p>
         )}
         <div className="list-items">
-          {datos?.data.map((p) => (
-            <article
-              className="item-card"
-              key={p.id}
-              style={{ overflowWrap: "anywhere" }}
-            >
-              <div className="item-card-top">
-                <h2 className="item-card-title">
-                  Reserva #{p.reservaId} · {euros(p.centimos)}
-                </h2>
-                <span
-                  className={
-                    "status-badge status-badge--" +
-                    (p.estado === "APROBADO" ? "success" : "warning")
-                  }
-                >
-                  {p.estado.replaceAll("_", " ")}
-                </span>
-              </div>
-              <p>
-                {p.proveedor} · {p.prueba ? "Pruebas" : "Revisar entorno"} ·{" "}
-                {new Date(p.creado).toLocaleString("es-ES")}
-              </p>
-              <p>
-                {p.reserva.usuario.nombre} (#{p.reserva.usuario.id}) ·{" "}
-                {p.reserva.plaza.titulo} (#{p.reserva.plaza.id}) · Propietario{" "}
-                {p.reserva.plaza.propietario.nombre} (#{p.propietarioId})
-              </p>
-              {p.incidencia && (
-                <p className="alert alert-error">{p.incidencia}</p>
-              )}
-              <details>
-                <summary>Referencias y devoluciones</summary>
-                <p>Pago · {p.id}</p>
+          {datos?.data.map((p) => {
+            const parcial = p.estado === "APROBADO" && p.devuelto > 0;
+            const pagado = p.cobrado ? p.centimos : 0;
+            return (
+              <article
+                className="item-card"
+                key={p.id}
+                style={{ overflowWrap: "anywhere" }}
+              >
+                <div className="item-card-top">
+                  <h2 className="item-card-title">
+                    Reserva #{p.reservaId} · {euros(p.centimos)}
+                  </h2>
+                  <span
+                    className={
+                      "status-badge status-badge--" +
+                      (p.estado === "APROBADO" && !parcial
+                        ? "success"
+                        : "warning")
+                    }
+                  >
+                    {parcial
+                      ? "Devuelto parcialmente"
+                      : p.estado.replaceAll("_", " ")}
+                  </span>
+                </div>
                 <p>
-                  Checkout · {p.checkout || "—"} {p.estadoSesion}
+                  {p.proveedor} · {p.prueba ? "Pruebas" : "Revisar entorno"} ·{" "}
+                  {new Date(p.creado).toLocaleString("es-ES")}
                 </p>
-                <p>Cliente · {p.cliente || "—"}</p>
-                <p>PaymentIntent · {p.intent || "—"}</p>
                 <p>
-                  Suscripción · {p.suscripcion || "—"} {p.estadoSuscripcion}
+                  {p.reserva.usuario.nombre} (#{p.reserva.usuario.id}) ·{" "}
+                  {p.reserva.plaza.titulo} (#{p.reserva.plaza.id}) · Propietario{" "}
+                  {p.reserva.plaza.propietario.nombre} (#{p.propietarioId})
                 </p>
-                <p>Factura · {p.factura || "—"}</p>
                 <p>
-                  Devolución · {euros(p.devuelto)} {p.reembolso}
+                  Pagado · {euros(pagado)} · Devuelto · {euros(p.devuelto)} ·
+                  Neto · {euros(pagado - p.devuelto)}
                 </p>
-                {p.solicitadoEn && (
-                  <p>
-                    {new Date(p.solicitadoEn).toLocaleString("es-ES")} ·{" "}
-                    {p.adminReembolso
-                      ? "Administrador #" + p.adminReembolso
-                      : "Incidencia técnica"}
-                  </p>
+                {p.incidencia && (
+                  <p className="alert alert-error">{p.incidencia}</p>
                 )}
-                {p.intent &&
-                  !p.reembolso &&
-                  ["APROBADO", "REVISION"].includes(p.estado) &&
-                  (p.reserva.estado === "CANCELADA" ||
-                    (!p.reserva.continuidad &&
-                      Date.parse(p.reserva.fechaFin) <= Date.now())) && (
-                    <button
-                      className="btn btn-danger-outline"
-                      disabled={ocupado}
-                      onClick={() => devolver(p)}
-                    >
-                      Solicitar devolución total
-                    </button>
+                <details>
+                  <summary>Referencias y devoluciones</summary>
+                  <p>Pago · {p.id}</p>
+                  <p>
+                    Checkout · {p.checkout || "—"} {p.estadoSesion}
+                  </p>
+                  <p>Cliente · {p.cliente || "—"}</p>
+                  <p>PaymentIntent · {p.intent || "—"}</p>
+                  <p>
+                    Suscripción · {p.suscripcion || "—"} {p.estadoSuscripcion}
+                  </p>
+                  <p>Factura · {p.factura || "—"}</p>
+                  {p.reembolso && (
+                    <p>Referencia de devolución · {p.reembolso}</p>
                   )}
-              </details>
-            </article>
-          ))}
+                  {p.solicitadoEn && (
+                    <p>
+                      {new Date(p.solicitadoEn).toLocaleString("es-ES")} ·{" "}
+                      {p.adminReembolso
+                        ? "Administrador #" + p.adminReembolso
+                        : "Incidencia técnica"}
+                    </p>
+                  )}
+                  {p.intent &&
+                    !p.reembolso &&
+                    ["APROBADO", "REVISION"].includes(p.estado) &&
+                    (p.reserva.estado === "CANCELADA" ||
+                      (!p.reserva.continuidad &&
+                        Date.parse(p.reserva.fechaFin) <= Date.now())) && (
+                      <button
+                        className="btn btn-danger-outline"
+                        disabled={ocupado}
+                        onClick={() => devolver(p)}
+                      >
+                        {p.devuelto > 0
+                          ? "Devolver el importe restante"
+                          : "Solicitar devolución total"}
+                      </button>
+                    )}
+                </details>
+              </article>
+            );
+          })}
         </div>
         {datos && (
           <Pagination
