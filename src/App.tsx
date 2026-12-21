@@ -1,3 +1,4 @@
+import { ZbePage } from './pages/ZbePage.js';
 import { IncidenciasPage } from './pages/Incidencias/IncidenciasPage.js';
 import { PagosPage } from './pages/PagosPage.js';
 import { Panel } from './presentacion/Panel';
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
               <Route path="/mi-perfil" element={<div className="page-container"><Panel /></div>} />
               <Route path="/usuarios" element={<UsuariosPage />} />
               <Route path="/plazas" element={<PlazasPage />} />
+              <Route path="/zbe" element={<ZbePage />} />
               <Route path="/pagos" element={<PagosPage />} />
               <Route path="/reservas" element={<ReservasPage />} />
               <Route path="/incidencias" element={<IncidenciasPage />} />
