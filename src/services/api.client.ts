@@ -1,3 +1,4 @@
+import { sistema, tr } from '../presentacion/idioma';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export class ApiError extends Error {
@@ -54,7 +55,7 @@ export async function apiClient<T>(
     const errorMsg =
       (data && typeof data === 'object' && (data.message || data.error)) ||
       (typeof data === 'string' && data) ||
-      `Error ${response.status}: ${response.statusText}`;
+      tr('api.error', { v0: response.status, v1: response.statusText });
 
     const formattedMessage = Array.isArray(errorMsg) ? errorMsg.join(', ') : String(errorMsg);
 
@@ -67,7 +68,7 @@ export async function apiClient<T>(
       }
     }
 
-    throw new ApiError(formattedMessage, response.status, data);
+    throw new ApiError(sistema(formattedMessage, data?.codigoMensaje), response.status, data);
   }
 
   return data as T;
