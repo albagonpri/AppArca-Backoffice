@@ -515,8 +515,8 @@
     "pagina_siguiente": "Pàgina següent"
   },
   "Paginacion": {
-    "anterior": "— 1 Anterior",
-    "siguiente": "Següent ()"
+    "anterior": "← Anterior",
+    "siguiente": "Següent →"
   },
   "ProtectedRoute": {
     "verificando_sesion_administrativa": "S’està comprovant la sessió administrativa..."
