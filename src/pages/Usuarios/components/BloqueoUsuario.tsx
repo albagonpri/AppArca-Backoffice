@@ -55,6 +55,7 @@ export function BloqueoUsuario({ id }: { id: number }) {
       <h2 className="card-title">{tr('BloqueoUsuario.bloqueo_de_cuenta')}</h2>
       {error && <p className="alert alert-error" role="alert">{error}</p>}
       <p role="status">{estado === undefined ? (error ? tr('CredencialReserva.estado_no_disponible') : tr('CredencialReserva.cargando_estado')) : (estado?.bloqueado ? (estado.pausadaEn ? tr('BloqueoUsuario.bloqueada_administrativamente_y_pausada_voluntariamente') : tr('BloqueoUsuario.bloqueada_administrativamente')) : estado?.pausadaEn ? tr('BloqueoUsuario.pausada_voluntariamente') : tr('BloqueoUsuario.activa'))}</p>
+      <p><Lectura>{tr('BloqueoUsuario.efecto')}</Lectura></p>
       {estado?.fecha && <p><Lectura>{tr('BloqueoUsuario.ultimo_cambio_por_administrador')}</Lectura>{estado.administradorId} {tr('CredencialReserva.el') + ' '}{new Date(estado.fecha).toLocaleString(locale())}. {estado.motivo}</p>}
       {(estado !== undefined && id !== usuarioActual?.id) && (
         <form className="form-grid" onSubmit={guardar}>

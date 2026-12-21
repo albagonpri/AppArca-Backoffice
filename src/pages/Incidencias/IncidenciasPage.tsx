@@ -193,6 +193,9 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
           </select>
         </label>
         <label className="form-field">
+          {(accion === 'BLOQUEAR' || accion === 'DESBLOQUEAR') && (
+            <small>{tr('BloqueoUsuario.efecto')}</small>
+          )}
           {accion === 'OBSERVACION'
             ? tr('IncidenciasPage.observacion_interna')
             : tr('IncidenciasPage.motivo_o_resolucion')}

@@ -745,6 +745,7 @@
     "inicio": "Inicio"
   },
   "BloqueoUsuario": {
+    "efecto": "El bloqueo oculta las plazas e impide nuevas reservas. Las reservas confirmadas se conservan. Al desbloquear, solo reaparecen las plazas que sigan disponibles.",
     "bloqueo_de_cuenta": "Bloqueo de cuenta",
     "bloqueada_administrativamente_y_pausada_voluntariamente": "Bloqueada administrativamente y pausada voluntariamente",
     "bloqueada_administrativamente": "Bloqueada administrativamente",

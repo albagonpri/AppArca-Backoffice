@@ -745,6 +745,7 @@
     "inicio": "Inici"
   },
   "BloqueoUsuario": {
+    "efecto": "El bloqueig amaga les places i impedeix noves reserves. Les reserves confirmades es conserven. En desbloquejar, només reapareixen les places que continuïn disponibles.",
     "bloqueo_de_cuenta": "Bloqueig de compte",
     "bloqueada_administrativamente_y_pausada_voluntariamente": "Blocada administrativament i pausada voluntàriament",
     "bloqueada_administrativamente": "Blocada administrativament",
