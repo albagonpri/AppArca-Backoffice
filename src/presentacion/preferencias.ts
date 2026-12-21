@@ -139,4 +139,3 @@ export function iniciar() {
     if (!Object.keys(pendientes).length) void sincronizar(true);
   });
 }
-

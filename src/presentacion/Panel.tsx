@@ -60,4 +60,3 @@ export function Panel() {
     <button type="button" disabled={cargando} onClick={() => void cambiar(inicial)}>{t('perfil.reset')}</button>
   </section>;
 }
-
