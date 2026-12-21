@@ -17,6 +17,8 @@
     "vista": "Preview",
     "ejemplo": "Find a parking space near your destination and book it in a few simple steps.",
     "tamano": "Text size",
+    "EXTRA_PEQUENO": "Extra small",
+    "PEQUENO": "Small",
     "NORMAL": "Normal",
     "GRANDE": "Large",
     "EXTRA_GRANDE": "Extra large",

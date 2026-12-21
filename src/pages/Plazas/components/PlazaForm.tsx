@@ -254,7 +254,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
           </div>
 
           {entradaDificil && (
-            <div className="form-field form-field--full" style={{ background: 'var(--fondo)', padding: '12px', borderRadius: '8px', border: '1px solid var(--linea)' }}>
+            <div className="form-field form-field--full" style={{ background: 'var(--fondo)', padding: '12px', borderRadius: '8px', border: '1px solid var(--borde-tematico, #E2E8F0)' }}>
               <span className="form-label" style={{ marginBottom: '8px', display: 'block' }}>
                 {tr('PlazaForm.dificultades_de_entrada_existentes') + ' '}</span>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))', gap: '8px' }}>

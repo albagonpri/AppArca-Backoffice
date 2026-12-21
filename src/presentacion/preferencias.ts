@@ -1,13 +1,21 @@
 import { useSyncExternalStore } from 'react';
 import { i18n, idiomaNavegador } from './idioma';
 
+export const tamanosTexto = {
+  EXTRA_PEQUENO: 0.75,
+  PEQUENO: 0.85,
+  NORMAL: 1,
+  GRANDE: 1.15,
+  EXTRA_GRANDE: 1.30,
+} as const;
+
 export interface Preferencias {
   tema: 'SISTEMA' | 'CLARO' | 'OSCURO';
   idioma: 'ES' | 'CA' | 'EN' | null;
   altoContraste: boolean;
   modoConcentracion: boolean;
   lecturaBionica: boolean;
-  tamanoTexto: 'NORMAL' | 'GRANDE' | 'EXTRA_GRANDE';
+  tamanoTexto: keyof typeof tamanosTexto;
 }
 
 export const inicial: Preferencias = {

@@ -17,6 +17,8 @@
     "vista": "Vista prèvia",
     "ejemplo": "Troba una plaça d’aparcament a prop de la teva destinació i reserva-la en pocs passos.",
     "tamano": "Mida del text",
+    "EXTRA_PEQUENO": "Molt petit",
+    "PEQUENO": "Petit",
     "NORMAL": "Normal",
     "GRANDE": "Gran",
     "EXTRA_GRANDE": "Molt gran",

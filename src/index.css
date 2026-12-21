@@ -84,7 +84,7 @@ button, input, select, textarea {
 
 .eyebrow {
   margin: 0 0 4px;
-  font-size: 0.78rem;
+  font-size: max(.75rem, 0.78 * var(--texto));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -93,7 +93,7 @@ button, input, select, textarea {
 
 .card-title {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: calc(1.4 * var(--texto));
   font-weight: 700;
   color: var(--primary);
   line-height: 1.2;
@@ -102,7 +102,7 @@ button, input, select, textarea {
 .card-subtitle {
   margin: 6px 0 0;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: max(.75rem, 0.9 * var(--texto));
   line-height: 1.5;
 }
 
@@ -110,19 +110,19 @@ button, input, select, textarea {
 .alert {
   padding: 12px 16px;
   border-radius: var(--radius-md);
-  font-size: 0.88rem;
+  font-size: max(.75rem, 0.88 * var(--texto));
   margin-bottom: 16px;
 }
 
 .alert-error {
   background-color: var(--danger-bg);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--borde-tematico, #FECACA);
   color: var(--error);
 }
 
 .alert-success {
   background-color: var(--success-bg);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--borde-tematico, #A7F3D0);
   color: var(--accion);
 }
 
@@ -144,7 +144,7 @@ button, input, select, textarea {
 }
 
 .form-label {
-  font-size: 0.78rem;
+  font-size: max(.75rem, 0.78 * var(--texto));
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -259,7 +259,7 @@ button, input, select, textarea {
 
 .btn-danger-outline {
   background-color: transparent;
-  border: 1px solid var(--linea);
+  border: 1px solid var(--borde-tematico, #FECACA);
   color: var(--danger);
 }
 
@@ -294,7 +294,7 @@ button, input, select, textarea {
   padding: 12px 24px;
   border-bottom: 1px solid #EEF2F7;
   background: var(--fondo);
-  font-size: 0.9rem;
+  font-size: max(.75rem, 0.9 * var(--texto));
   color: var(--text-muted);
 }
 
@@ -317,12 +317,12 @@ button, input, select, textarea {
 
 .item-card:hover {
   transform: translateY(-2px);
-  border-color: var(--linea);
+  border-color: var(--borde-tematico, #CBD5E1);
   box-shadow: var(--shadow-sm);
 }
 
 .item-card.active {
-  border-color: var(--accent);
+  border-color: var(--borde-acento);
   background-color: var(--destacado);
   box-shadow: 0 4px 14px rgba(24, 183, 160, 0.15);
 }
@@ -339,7 +339,7 @@ button, input, select, textarea {
 
 .item-card-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: calc(1.05 * var(--texto));
   font-weight: 700;
   color: var(--primary);
 }
@@ -395,7 +395,7 @@ button, input, select, textarea {
 }
 
 .item-field-value {
-  font-size: 0.88rem;
+  font-size: max(.75rem, 0.88 * var(--texto));
   color: var(--text-main);
   word-break: break-word;
 }

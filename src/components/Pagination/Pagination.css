@@ -41,7 +41,7 @@
 }
 
 .pagination__select:focus {
-  border-color: var(--accent);
+  border-color: var(--borde-acento);
 }
 
 .pagination__controls {
@@ -76,7 +76,7 @@
 
 .pagination__btn:hover:not(:disabled),
 .pagination__number:hover:not(:disabled) {
-  border-color: var(--accent);
+  border-color: var(--borde-acento);
   background-color: var(--fondo);
   transform: translateY(-1px);
 }

@@ -17,6 +17,8 @@
     "vista": "Vista previa",
     "ejemplo": "Encuentra una plaza de aparcamiento cerca de tu destino y realiza tu reserva en unos sencillos pasos.",
     "tamano": "Tamaño del texto",
+    "EXTRA_PEQUENO": "Extra pequeño",
+    "PEQUENO": "Pequeño",
     "NORMAL": "Normal",
     "GRANDE": "Grande",
     "EXTRA_GRANDE": "Extra grande",

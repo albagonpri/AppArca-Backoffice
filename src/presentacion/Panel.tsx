@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { cambiar, inicial, reintentar, usePreferencias, type Preferencias } from './preferencias';
+import { cambiar, inicial, reintentar, tamanosTexto, usePreferencias, type Preferencias } from './preferencias';
 import { Lectura } from './Lectura';
 
 function Interruptor({ campo }: { campo: 'altoContraste' | 'modoConcentracion' | 'lecturaBionica' }) {
@@ -17,6 +17,7 @@ function Interruptor({ campo }: { campo: 'altoContraste' | 'modoConcentracion' |
 
 export function Panel() {
   const { t } = useTranslation();
+  const porcentaje = new Intl.NumberFormat(document.documentElement.lang, { style: 'percent' });
   const { preferencias: p, error, cargando } = usePreferencias();
   return <section className="presentacion" aria-labelledby="titulo-presentacion">
     <h2 id="titulo-presentacion">{t('perfil.titulo')}</h2>
@@ -52,8 +53,8 @@ export function Panel() {
       <label htmlFor="tamano-texto">{t('perfil.tamano')}</label>
       <select id="tamano-texto" value={p.tamanoTexto}
         onChange={e => void cambiar({ tamanoTexto: e.target.value as Preferencias['tamanoTexto'] })}>
-        {(['NORMAL','GRANDE','EXTRA_GRANDE'] as const).map((tamano, i) =>
-          <option value={tamano} key={tamano}>{t('perfil.' + tamano)} ({new Intl.NumberFormat(document.documentElement.lang, {style:'percent'}).format([1,1.15,1.30][i])})</option>)}
+        {Object.entries(tamanosTexto).map(([tamano, escala]) =>
+          <option value={tamano} key={tamano}>{t('perfil.' + tamano)} ({porcentaje.format(escala)})</option>)}
       </select>
     </fieldset>
     {error && <p role="alert">{t('perfil.error')} <button type="button" onClick={reintentar}>{t('perfil.reintento')}</button></p>}
