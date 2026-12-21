@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr } from '../../presentacion/idioma';
 import { BloqueoUsuario } from "./components/BloqueoUsuario.js";
 import React, { useEffect, useState } from "react";
 import { usuariosService } from "../../services/usuarios.service.js";
@@ -6,6 +8,7 @@ import { UsuarioForm } from "./components/UsuarioForm.js";
 import { UsuarioList } from "./components/UsuarioList.js";
 
 export const UsuariosPage: React.FC = () => {
+  useTranslation();
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [selectedUsuario, setSelectedUsuario] = useState<Usuario | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -36,7 +39,7 @@ export const UsuariosPage: React.FC = () => {
         setSelectedUsuario(updatedSelected || null);
       }
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al cargar la lista de usuarios.");
+      setErrorMessage(err.message || tr('UsuariosPage.error_al_cargar_la_lista_de_usuarios'));
     } finally {
       setIsLoading(false);
     }
@@ -75,10 +78,10 @@ export const UsuariosPage: React.FC = () => {
     setSuccessMessage("");
     try {
       const updated = await usuariosService.actualizarUsuario(id, data);
-      setSuccessMessage("Usuario actualizado correctamente.");
+      setSuccessMessage(tr('UsuariosPage.usuario_actualizado_correctamente'));
       await loadUsuarios(currentPage, pageSize, updated.id);
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al actualizar el usuario.");
+      setErrorMessage(err.message || tr('UsuariosPage.error_al_actualizar_el_usuario'));
     } finally {
       setIsSaving(false);
     }
@@ -90,12 +93,12 @@ export const UsuariosPage: React.FC = () => {
     setSuccessMessage("");
     try {
       await usuariosService.eliminarUsuario(id);
-      setSuccessMessage("Usuario eliminado correctamente.");
+      setSuccessMessage(tr('UsuariosPage.usuario_eliminado_correctamente'));
       setSelectedUsuario(null);
       const targetPage = usuarios.length === 1 && currentPage > 1 ? currentPage - 1 : currentPage;
       await loadUsuarios(targetPage, pageSize);
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al eliminar el usuario.");
+      setErrorMessage(err.message || tr('UsuariosPage.error_al_eliminar_el_usuario'));
     } finally {
       setIsDeleting(false);
     }

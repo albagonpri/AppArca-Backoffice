@@ -26,8 +26,8 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: #0F3D56;
-  color: #18B7A0;
+  background: var(--marca);
+  color: var(--accion);
   display: flex;
   align-items: center;
   justify-content: center;

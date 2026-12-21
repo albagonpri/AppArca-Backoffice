@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr } from '../../presentacion/idioma';
 import React from "react";
 import "./Pagination.css";
 
@@ -22,6 +24,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   onPageSizeChange,
   disabled = false,
 }) => {
+  useTranslation();
   if (totalPages <= 0 && (!totalItems || totalItems === 0)) {
     return null;
   }
@@ -64,13 +67,12 @@ export const Pagination: React.FC<PaginationProps> = ({
     <div className="pagination">
       <div className="pagination__info">
         <span>
-          Página {totalPages === 0 ? 0 : currentPage} de {totalPages}
+          {tr('Pagination.pagina') + ' '}{totalPages === 0 ? 0 : currentPage} {tr('Pagination.de') + ' '}{totalPages}
         </span>
         {onPageSizeChange && pageSize && (
           <div className="pagination__size-wrap">
             <label htmlFor="backoffice-page-size" className="pagination__size-label">
-              Mostrar:
-            </label>
+              {tr('Pagination.mostrar') + ' '}</label>
             <select
               id="backoffice-page-size"
               className="pagination__select"
@@ -80,8 +82,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
-                  {opt} por pág.
-                </option>
+                  {opt} {tr('Pagination.por_pag') + ' '}</option>
               ))}
             </select>
           </div>
@@ -94,10 +95,9 @@ export const Pagination: React.FC<PaginationProps> = ({
           className="pagination__btn"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={disabled || currentPage <= 1}
-          aria-label="Página anterior"
+          aria-label={tr('Pagination.pagina_anterior')}
         >
-          ← Anterior
-        </button>
+          {tr('Paginacion.anterior') + ' '}</button>
 
         <div className="pagination__numbers">
           {pageNumbers.map((item, idx) => {
@@ -132,10 +132,9 @@ export const Pagination: React.FC<PaginationProps> = ({
           className="pagination__btn"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={disabled || currentPage >= totalPages || totalPages === 0}
-          aria-label="Página siguiente"
+          aria-label={tr('Pagination.pagina_siguiente')}
         >
-          Siguiente →
-        </button>
+          {tr('Paginacion.siguiente') + ' '}</button>
       </div>
     </div>
   );

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr } from '../../../presentacion/idioma';
 import React, { useEffect, useState } from 'react';
 import type { Plaza, ActualizarPlazaRequest, DificultadEntrada } from '../../../types/plaza.types.js';
 
@@ -13,18 +15,18 @@ interface PlazaFormProps {
 }
 
 const TODAS_DIFICULTADES: { value: DificultadEntrada; label: string }[] = [
-  { value: 'RESALTO', label: 'Resalto pronunciado' },
-  { value: 'ENTRADA_ESTRECHA', label: 'Entrada estrecha' },
-  { value: 'RAMPA_PRONUNCIADA', label: 'Rampa pronunciada' },
-  { value: 'PENDIENTE_PRONUNCIADA', label: 'Pendiente pronunciada' },
-  { value: 'GIRO_CERRADO', label: 'Giro cerrado' },
-  { value: 'ALTURA_LIMITADA', label: 'Altura limitada' },
-  { value: 'ANCHURA_LIMITADA', label: 'Anchura limitada' },
-  { value: 'OBSTACULOS', label: 'Obstáculos' },
-  { value: 'MANIOBRA_REDUCIDA', label: 'Maniobra reducida' },
-  { value: 'SUELO_IRREGULAR', label: 'Suelo irregular' },
-  { value: 'VEHICULOS_BAJOS', label: 'Dificultad vehículos bajos' },
-  { value: 'OTRA', label: 'Otra dificultad' },
+  { value: 'RESALTO', get label() { return tr('PlazaForm.resalto_pronunciado'); } },
+  { value: 'ENTRADA_ESTRECHA', get label() { return tr('plaza.entrada_estrecha'); } },
+  { value: 'RAMPA_PRONUNCIADA', get label() { return tr('plaza.rampa_pronunciada'); } },
+  { value: 'PENDIENTE_PRONUNCIADA', get label() { return tr('plaza.pendiente_pronunciada'); } },
+  { value: 'GIRO_CERRADO', get label() { return tr('PlazaForm.giro_cerrado'); } },
+  { value: 'ALTURA_LIMITADA', get label() { return tr('PlazaForm.altura_limitada'); } },
+  { value: 'ANCHURA_LIMITADA', get label() { return tr('plaza.anchura_limitada'); } },
+  { value: 'OBSTACULOS', get label() { return tr('PlazaForm.obstaculos'); } },
+  { value: 'MANIOBRA_REDUCIDA', get label() { return tr('PlazaForm.maniobra_reducida'); } },
+  { value: 'SUELO_IRREGULAR', get label() { return tr('plaza.suelo_irregular'); } },
+  { value: 'VEHICULOS_BAJOS', get label() { return tr('PlazaForm.dificultad_vehiculos_bajos'); } },
+  { value: 'OTRA', get label() { return tr('PlazaForm.otra_dificultad'); } },
 ];
 
 export const PlazaForm: React.FC<PlazaFormProps> = ({
@@ -37,6 +39,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
   onDelete,
   onCancel,
 }) => {
+  useTranslation();
   const [titulo, setTitulo] = useState('');
   const [descripcion, setDescripcion] = useState('');
   const [precioHora, setPrecioHora] = useState<number>(0);
@@ -103,7 +106,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
   const handleDelete = () => {
     if (!plaza) return;
     const confirmed = window.confirm(
-      `¿Estás seguro de que deseas eliminar la plaza "${plaza.titulo}" (ID #${plaza.id})?`
+      tr('PlazaForm.estas_seguro_de_que_deseas_eliminar_la', { v0: plaza.titulo, v1: plaza.id })
     );
     if (confirmed) {
       onDelete(plaza.id);
@@ -113,14 +116,14 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
   return (
     <section className="form-card">
       <div className="card-header">
-        <p className="eyebrow">Formulario</p>
+        <p className="eyebrow">{tr('PlazaForm.formulario')}</p>
         <h2 className="card-title">
-          {plaza ? 'Detalle y Edición de Plaza' : 'Plaza'}
+          {plaza ? tr('PlazaForm.detalle_y_edicion_de_plaza') : tr('MisIngresos.plaza')}
         </h2>
         <p className="card-subtitle">
           {plaza
-            ? `ID #${plaza.id} — Propietario: ${plaza.propietario?.nombre || `#${plaza.propietarioId}`}`
-            : 'Selecciona una plaza del listado para ver su detalle.'}
+            ? tr('PlazaForm.id_propietario', { v0: plaza.id, v1: plaza.propietario?.nombre || `#${plaza.propietarioId}` })
+            : tr('PlazaForm.selecciona_una_plaza_del_listado_para_ver')}
         </p>
       </div>
 
@@ -129,14 +132,12 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
 
       {!plaza ? (
         <div className="empty-state">
-          No hay ninguna plaza seleccionada. Haz clic en cualquiera de las plazas del listado para visualizar sus características y administrarlas.
-        </div>
+          {tr('PlazaForm.no_hay_ninguna_plaza_seleccionada_haz_clic') + ' '}</div>
       ) : (
         <form onSubmit={handleSubmit} className="form-grid">
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="plaza-titulo">
-              Título
-            </label>
+              {tr('DetallePlaza.titulo') + ' '}</label>
             <input
               id="plaza-titulo"
               type="text"
@@ -149,8 +150,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="plaza-direccion">
-              Dirección (construida en backend)
-            </label>
+              {tr('PlazaForm.direccion_construida_en_backend') + ' '}</label>
             <input
               id="plaza-direccion"
               type="text"
@@ -162,21 +162,20 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="plaza-descripcion">
-              Descripción
-            </label>
+              {tr('Denunciar.descripcion') + ' '}</label>
             <textarea
               id="plaza-descripcion"
               className="form-textarea"
               rows={2}
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
-              placeholder="Descripción opcional"
+              placeholder={tr('PlazaForm.descripcion_opcional')}
             />
           </div>
 
           <div className="form-field">
             <label className="form-label" htmlFor="plaza-precio">
-              Precio (/{plaza?.modalidadAlquiler === "MENSUAL" ? "mes" : "hora"})
+              {tr('PlazaForm.precio')}{plaza?.modalidadAlquiler === "MENSUAL" ? "mes" : "hora"})
             </label>
             <input
               id="plaza-precio"
@@ -192,8 +191,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
 
           <div className="form-field">
             <label className="form-label" htmlFor="plaza-largo">
-              Largo (m)
-            </label>
+              {tr('FormularioPlaza.largo_m') + ' '}</label>
             <input
               id="plaza-largo"
               type="number"
@@ -208,8 +206,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
 
           <div className="form-field">
             <label className="form-label" htmlFor="plaza-ancho">
-              Ancho (m)
-            </label>
+              {tr('FormularioPlaza.ancho_m') + ' '}</label>
             <input
               id="plaza-ancho"
               type="number"
@@ -223,7 +220,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
           </div>
 
           <div className="form-field">
-            <label className="form-label">Opciones</label>
+            <label className="form-label">{tr('PlazaForm.opciones')}</label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '4px' }}>
               <label className="form-checkbox-label">
                 <input
@@ -232,8 +229,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
                   checked={disponible}
                   onChange={(e) => setDisponible(e.target.checked)}
                 />
-                Disponible para reservas
-              </label>
+                {tr('PlazaForm.disponible_para_reservas') + ' '}</label>
 
               <label className="form-checkbox-label">
                 <input
@@ -242,8 +238,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
                   checked={tieneCamaras}
                   onChange={(e) => setTieneCamaras(e.target.checked)}
                 />
-                Cámaras de vigilancia
-              </label>
+                {tr('PlazaForm.camaras_de_vigilancia') + ' '}</label>
             </div>
           </div>
 
@@ -255,15 +250,13 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
                 checked={entradaDificil}
                 onChange={(e) => setEntradaDificil(e.target.checked)}
               />
-              Entrada difícil / advertencias de acceso
-            </label>
+              {tr('PlazaForm.entrada_dificil_advertencias_de_acceso') + ' '}</label>
           </div>
 
           {entradaDificil && (
-            <div className="form-field form-field--full" style={{ background: '#F8FAFC', padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
+            <div className="form-field form-field--full" style={{ background: 'var(--fondo)', padding: '12px', borderRadius: '8px', border: '1px solid var(--linea)' }}>
               <span className="form-label" style={{ marginBottom: '8px', display: 'block' }}>
-                Dificultades de entrada existentes:
-              </span>
+                {tr('PlazaForm.dificultades_de_entrada_existentes') + ' '}</span>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))', gap: '8px' }}>
                 {TODAS_DIFICULTADES.map((d) => (
                   <label key={d.value} className="form-checkbox-label" style={{ fontSize: '0.85rem' }}>
@@ -281,15 +274,14 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
               {dificultadesEntrada.includes('OTRA') && (
                 <div style={{ marginTop: '12px' }}>
                   <label className="form-label" htmlFor="plaza-otra-desc">
-                    Descripción de otra dificultad
-                  </label>
+                    {tr('PlazaForm.descripcion_de_otra_dificultad') + ' '}</label>
                   <input
                     id="plaza-otra-desc"
                     type="text"
                     className="form-input"
                     value={descripcionEntrada}
                     onChange={(e) => setDescripcionEntrada(e.target.value)}
-                    placeholder="Detalla la dificultad de entrada..."
+                    placeholder={tr('PlazaForm.detalla_la_dificultad_de_entrada')}
                     required
                   />
                 </div>
@@ -304,15 +296,14 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
               onClick={onCancel}
               disabled={isSaving || isDeleting}
             >
-              Cancelar
-            </button>
+              {tr('MiPerfil.cancelar') + ' '}</button>
 
             <button
               type="submit"
               className="btn btn-primary"
               disabled={isSaving || isDeleting}
             >
-              {isSaving ? 'Guardando...' : 'Guardar cambios'}
+              {isSaving ? tr('perfil.guardando') : tr('MiPerfil.guardar_cambios')}
             </button>
 
             <button
@@ -321,7 +312,7 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
               onClick={handleDelete}
               disabled={isSaving || isDeleting}
             >
-              {isDeleting ? 'Eliminando...' : 'Eliminar plaza'}
+              {isDeleting ? tr('perfil.eliminando') : tr('MiPlaza.eliminar_plaza')}
             </button>
           </div>
         </form>

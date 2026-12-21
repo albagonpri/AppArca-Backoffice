@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next';
+import { Lectura } from '../../../presentacion/Lectura';
+import { tr, locale } from '../../../presentacion/idioma';
 import React from "react";
 import type { Usuario } from "../../../types/usuario.types.js";
 import { Pagination } from "../../../components/Pagination/Pagination.js";
@@ -27,6 +30,7 @@ export const UsuarioList: React.FC<UsuarioListProps> = ({
   onPageChange,
   onPageSizeChange,
 }) => {
+  useTranslation();
   const showingFrom = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
   const showingTo = Math.min((currentPage - 1) * pageSize + usuarios.length, totalItems);
 
@@ -34,24 +38,22 @@ export const UsuarioList: React.FC<UsuarioListProps> = ({
     <section className="list-card">
       <div className="list-header">
         <div>
-          <p className="eyebrow">Listado</p>
-          <h2 className="card-title">Usuarios</h2>
+          <p className="eyebrow">{tr('PlazaList.listado')}</p>
+          <h2 className="card-title">{tr('Topbar.usuarios')}</h2>
           <p className="card-subtitle">
-            Consulta los usuarios de la plataforma y selecciona uno para visualizar sus datos.
-          </p>
+            <Lectura>{tr('UsuarioList.consulta_los_usuarios_de_la_plataforma_y') + ' '}</Lectura></p>
         </div>
       </div>
 
       <div className="list-toolbar">
         <span>
-          Mostrando {showingFrom}-{showingTo} de {totalItems} usuarios
-        </span>
+          {tr('PlazaList.mostrando') + ' '}{showingFrom}-{showingTo} {tr('Pagination.de') + ' '}{totalItems} {tr('UsuarioList.usuarios') + ' '}</span>
       </div>
 
       {isLoading ? (
-        <div className="empty-state">Cargando usuarios...</div>
+        <div className="empty-state">{tr('UsuarioList.cargando_usuarios')}</div>
       ) : totalItems === 0 ? (
-        <div className="empty-state">No hay usuarios disponibles.</div>
+        <div className="empty-state">{tr('UsuarioList.no_hay_usuarios_disponibles')}</div>
       ) : (
         <div className="list-items">
           {usuarios.map((u) => {
@@ -63,11 +65,11 @@ export const UsuarioList: React.FC<UsuarioListProps> = ({
                 onClick={() => onSelectUsuario(u)}
               >
                 <div className="item-card-top">
-                  <h3 className="item-card-title">{u.nombre || "Sin nombre"}</h3>
+                  <h3 className="item-card-title">{u.nombre || tr('UsuarioList.sin_nombre')}</h3>
                   <span
                     className={`status-badge ${u.esAdmin ? "status-badge--success" : "status-badge--info"}`}
                   >
-                    {u.esAdmin ? "Admin" : "Usuario"}
+                    {u.esAdmin ? "Admin" : tr('DetalleReserva.usuario')}
                   </span>
                 </div>
 
@@ -78,14 +80,14 @@ export const UsuarioList: React.FC<UsuarioListProps> = ({
                   </div>
 
                   <div className="item-field">
-                    <span className="item-field-label">Correo</span>
+                    <span className="item-field-label">{tr('DetalleUsuario.correo')}</span>
                     <span className="item-field-value">{u.correo}</span>
                   </div>
 
                   <div className="item-field">
-                    <span className="item-field-label">Fecha de alta</span>
+                    <span className="item-field-label">{tr('UsuarioList.fecha_de_alta')}</span>
                     <span className="item-field-value">
-                      {new Date(u.fechaCreacion).toLocaleDateString("es-ES")}
+                      {new Date(u.fechaCreacion).toLocaleDateString(locale())}
                     </span>
                   </div>
                 </div>

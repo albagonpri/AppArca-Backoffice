@@ -1,12 +1,15 @@
+import { useTranslation } from 'react-i18next';
+import { Lectura } from '../../../presentacion/Lectura';
+import { tr, locale } from '../../../presentacion/idioma';
 import { useEffect, useState, type FormEvent } from "react";
 import { apiClient } from "../../../services/api.client.js";
 
 const etiquetas = {
-  SIN_CREDENCIAL: "Sin credenciales",
-  PENDIENTE_ACTIVACION: "Pendientes de activación",
-  ACTIVA: "Activas",
-  CADUCADA: "Caducadas",
-  INVALIDADA: "Invalidadas",
+  get SIN_CREDENCIAL() { return tr('CredencialReserva.sin_credenciales'); },
+  get PENDIENTE_ACTIVACION() { return tr('CredencialReserva.pendientes_de_activacion'); },
+  get ACTIVA() { return tr('CredencialReserva.activas'); },
+  get CADUCADA() { return tr('CredencialReserva.caducadas'); },
+  get INVALIDADA() { return tr('CredencialReserva.invalidadas'); },
 };
 
 type Estado = {
@@ -18,6 +21,7 @@ type Estado = {
 };
 
 export function CredencialReserva({ id }: { id: number }) {
+  useTranslation();
   const endpoint = `/admin/reservas/${id}/credenciales`;
   const [estado, setEstado] = useState<Estado>();
   const [motivo, setMotivo] = useState("");
@@ -46,7 +50,7 @@ export function CredencialReserva({ id }: { id: number }) {
       setEstado(actualizado);
       setMotivo("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "No se pudo completar la acción.");
+      setError(err instanceof Error ? err.message : tr('EditarValoracion.no_se_pudo_completar_la_accion'));
     } finally {
       setGuardando(false);
     }
@@ -54,20 +58,20 @@ export function CredencialReserva({ id }: { id: number }) {
 
   return (
     <section className="form-card" style={{ marginTop: 16, overflowWrap: "anywhere" }}>
-      <h2 className="card-title">Credenciales de acceso</h2>
+      <h2 className="card-title">{tr('CredencialReserva.credenciales_de_acceso')}</h2>
       {error && <p className="alert alert-error" role="alert">{error}</p>}
-      <p role="status">{estado === undefined ? (error ? "Estado no disponible" : "Cargando estado…") : (estado && etiquetas[estado.estado])}</p>
+      <p role="status">{estado === undefined ? (error ? tr('CredencialReserva.estado_no_disponible') : tr('CredencialReserva.cargando_estado')) : (estado && etiquetas[estado.estado])}</p>
       {estado?.invalidadaPorAdminId && estado.invalidadaEn && (
-        <p>Invalidadas por administrador #{estado.invalidadaPorAdminId} el {new Date(estado.invalidadaEn).toLocaleString("es-ES")}. {estado.motivoInvalidacion}</p>
+        <p><Lectura>{tr('CredencialReserva.invalidadas_por_administrador')}</Lectura>{estado.invalidadaPorAdminId} {tr('CredencialReserva.el') + ' '}{new Date(estado.invalidadaEn).toLocaleString(locale())}. {estado.motivoInvalidacion}</p>
       )}
       {(estado?.revocable) && (
         <form className="form-grid" onSubmit={guardar}>
           <label className="form-field">
-            <span className="form-label">Motivo</span>
+            <span className="form-label">{tr('Denunciar.motivo')}</span>
             <textarea className="form-textarea" value={motivo} onChange={(event) => setMotivo(event.target.value)} maxLength={500} required />
           </label>
           <button className="btn btn-danger" disabled={guardando || !motivo.trim()}>
-            {"Invalidar PIN y QR"}
+            {tr('IncidenciasPage.invalidar_pin_y_qr')}
           </button>
         </form>
       )}

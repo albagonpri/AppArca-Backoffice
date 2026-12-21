@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next';
+import { Lectura } from '../presentacion/Lectura';
+import { estadoVisible, tr, locale } from '../presentacion/idioma';
 import { useState, useEffect } from "react";
 import { Pagination } from "../components/Pagination/Pagination.js";
 import { apiClient } from "../services/api.client.js";
@@ -35,7 +38,7 @@ interface Pago {
   };
 }
 const euros = (c: number) =>
-  (c / 100).toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+  (c / 100).toLocaleString(locale(), { style: "currency", currency: "EUR" });
 const estados = [
   "PENDIENTE",
   "EN_PROCESO",
@@ -50,6 +53,7 @@ const estados = [
 ];
 
 export function PagosPage() {
+  useTranslation();
   const [datos, mostrar] = useState<RespuestaPaginada<Pago>>();
   const [error, fallo] = useState("");
   const [pagina, ir] = useState(1);
@@ -69,18 +73,18 @@ export function PagosPage() {
       })
       .catch(() => {
         if (!control.signal.aborted)
-          fallo("No se han podido consultar los pagos.");
+          fallo(tr('PagosPage.no_se_han_podido_consultar_los_pagos'));
       });
     return () => control.abort();
   }, [pagina, filtros, version]);
   async function devolver(p: Pago) {
     if (
       !window.confirm(
-        "¿Solicitar a Stripe la devolución de prueba de " +
+        (tr('PagosPage.solicitar_a_stripe_la_devolucion_de_prueba') + ' ') +
           euros(p.centimos - p.devuelto) +
-          " de la reserva #" +
+          (' ' + tr('PagosPage.de_la_reserva')) +
           p.reservaId +
-          "? Se registrará tu intervención.",
+          tr('PagosPage.se_registrara_tu_intervencion'),
       )
     )
       return;
@@ -90,7 +94,7 @@ export function PagosPage() {
       recargar((n) => n + 1);
     } catch {
       fallo(
-        "No se pudo tramitar la devolución. Actualiza la lista para comprobar su estado.",
+        tr('PagosPage.no_se_pudo_tramitar_la_devolucion_actualiza'),
       );
     } finally {
       enCurso(false);
@@ -100,7 +104,7 @@ export function PagosPage() {
     <div className="page-container">
       <section className="list-card">
         <header className="list-header">
-          <h1 className="card-title">Pagos de prueba</h1>
+          <h1 className="card-title">{tr('DetalleReserva.pagos_de_prueba')}</h1>
         </header>
         <form
           style={{
@@ -127,43 +131,39 @@ export function PagosPage() {
           }}
         >
           <label className="form-field">
-            Buscar
-            <input
+            {tr('BarraBusquedaPlazas.buscar') + ' '}<input
               name="q"
               className="form-input"
-              placeholder="Persona, plaza o referencia"
+              placeholder={tr('PagosPage.persona_plaza_o_referencia')}
               maxLength={120}
             />
           </label>
           <label className="form-field">
-            Estado
-            <select name="estado" className="form-select">
-              <option value="">Todos</option>
+            {tr('MisReservas.estado_2') + ' '}<select name="estado" className="form-select">
+              <option value="">{tr('PagosPage.todos')}</option>
               {estados.map((s) => (
                 <option key={s} value={s}>
-                  {s.replaceAll("_", " ")}
+                  {estadoVisible(s)}
                 </option>
               ))}
             </select>
           </label>
           <label className="form-field">
-            Desde
-            <input type="date" name="desde" className="form-input" />
+            {tr('MisIngresos.desde') + ' '}<input type="date" name="desde" className="form-input" />
           </label>
           <label className="form-field">
-            Hasta
-            <input type="date" name="hasta" className="form-input" />
+            {tr('MisIngresos.hasta') + ' '}<input type="date" name="hasta" className="form-input" />
           </label>
-          <button className="btn btn-primary">Consultar</button>
+          <button className="btn btn-primary">{tr('PagosPage.consultar')}</button>
         </form>
         {error && (
           <p role="alert" className="alert alert-error">
             {error}
           </p>
         )}
-        {!error && !datos && <p role="status">Cargando pagos…</p>}
+        {!error && !datos && <p role="status">{tr('PagosPage.cargando_pagos')}</p>}
         {datos?.data.length === 0 && (
-          <p className="empty-state">No hay pagos con estos filtros.</p>
+          <p className="empty-state"><Lectura>{tr('PagosPage.no_hay_pagos_con_estos_filtros')}</Lectura></p>
         )}
         <div className="list-items">
           {datos?.data.map((p) => {
@@ -177,7 +177,7 @@ export function PagosPage() {
               >
                 <div className="item-card-top">
                   <h2 className="item-card-title">
-                    Reserva #{p.reservaId} · {euros(p.centimos)}
+                    {tr('Denunciar.reserva')}{p.reservaId} · {euros(p.centimos)}
                   </h2>
                   <span
                     className={
@@ -188,47 +188,46 @@ export function PagosPage() {
                     }
                   >
                     {parcial
-                      ? "Devuelto parcialmente"
-                      : p.estado.replaceAll("_", " ")}
+                      ? tr('MisIngresos.devuelto_parcialmente')
+                      : estadoVisible(p.estado)}
                   </span>
                 </div>
                 <p>
-                  {p.proveedor} · {p.prueba ? "Pruebas" : "Revisar entorno"} ·{" "}
-                  {new Date(p.creado).toLocaleString("es-ES")}
+                  {p.proveedor} · {p.prueba ? tr('PagosPage.pruebas') : tr('PagosPage.revisar_entorno')} ·{" "}
+                  {new Date(p.creado).toLocaleString(locale())}
                 </p>
                 <p>
                   {p.reserva.usuario.nombre} (#{p.reserva.usuario.id}) ·{" "}
-                  {p.reserva.plaza.titulo} (#{p.reserva.plaza.id}) · Propietario{" "}
+                  {p.reserva.plaza.titulo} (#{p.reserva.plaza.id}{tr('PagosPage.propietario')}{" "}
                   {p.reserva.plaza.propietario.nombre} (#{p.propietarioId})
                 </p>
                 <p>
-                  Pagado · {euros(pagado)} · Devuelto · {euros(p.devuelto)} ·
-                  Neto · {euros(pagado - p.devuelto)}
+                  {tr('PagosPage.pagado') + ' '}{euros(pagado)} {tr('PagosPage.devuelto') + ' '}{euros(p.devuelto)} {tr('PagosPage.neto') + ' '}{euros(pagado - p.devuelto)}
                 </p>
                 {p.incidencia && (
                   <p className="alert alert-error">{p.incidencia}</p>
                 )}
                 <details>
-                  <summary>Referencias y devoluciones</summary>
-                  <p>Pago · {p.id}</p>
+                  <summary>{tr('PagosPage.referencias_y_devoluciones')}</summary>
+                  <p>{tr('PagosPage.pago') + ' '}{p.id}</p>
                   <p>
-                    Checkout · {p.checkout || "—"} {p.estadoSesion}
+                    {tr('PagosPage.checkout') + ' '}{p.checkout || "—"} {estadoVisible(p.estadoSesion)}
                   </p>
-                  <p>Cliente · {p.cliente || "—"}</p>
-                  <p>PaymentIntent · {p.intent || "—"}</p>
+                  <p>{tr('PagosPage.cliente') + ' '}{p.cliente || "—"}</p>
+                  <p>{tr('PagosPage.paymentintent') + ' '}{p.intent || "—"}</p>
                   <p>
-                    Suscripción · {p.suscripcion || "—"} {p.estadoSuscripcion}
+                    {tr('PagosPage.suscripcion') + ' '}{p.suscripcion || "—"} {estadoVisible(p.estadoSuscripcion)}
                   </p>
-                  <p>Factura · {p.factura || "—"}</p>
+                  <p>{tr('PagosPage.factura') + ' '}{p.factura || "—"}</p>
                   {p.reembolso && (
-                    <p>Referencia de devolución · {p.reembolso}</p>
+                    <p><Lectura>{tr('PagosPage.referencia_de_devolucion') + ' '}</Lectura>{p.reembolso}</p>
                   )}
                   {p.solicitadoEn && (
                     <p>
-                      {new Date(p.solicitadoEn).toLocaleString("es-ES")} ·{" "}
+                      {new Date(p.solicitadoEn).toLocaleString(locale())} ·{" "}
                       {p.adminReembolso
-                        ? "Administrador #" + p.adminReembolso
-                        : "Incidencia técnica"}
+                        ? tr('PagosPage.administrador') + p.adminReembolso
+                        : tr('PagosPage.incidencia_tecnica')}
                     </p>
                   )}
                   {p.intent &&
@@ -243,8 +242,8 @@ export function PagosPage() {
                         onClick={() => devolver(p)}
                       >
                         {p.devuelto > 0
-                          ? "Devolver el importe restante"
-                          : "Solicitar devolución total"}
+                          ? tr('PagosPage.devolver_el_importe_restante')
+                          : tr('PagosPage.solicitar_devolucion_total')}
                       </button>
                     )}
                 </details>

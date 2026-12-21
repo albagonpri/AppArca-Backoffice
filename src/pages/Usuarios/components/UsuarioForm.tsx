@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr, locale } from '../../../presentacion/idioma';
 import React, { useEffect, useState } from 'react';
 import type { Usuario } from '../../../types/usuario.types.js';
 
@@ -22,6 +24,7 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
   onDelete,
   onCancel,
 }) => {
+  useTranslation();
   const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
 
@@ -44,7 +47,7 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
   const handleDelete = () => {
     if (!usuario) return;
     const confirmed = window.confirm(
-      `¿Estás seguro de que deseas eliminar al usuario "${usuario.nombre}" (${usuario.correo})? Esta acción no se puede deshacer.`
+      tr('UsuarioForm.estas_seguro_de_que_deseas_eliminar_al', { v0: usuario.nombre, v1: usuario.correo })
     );
     if (confirmed) {
       onDelete(usuario.id);
@@ -54,14 +57,14 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
   return (
     <section className="form-card">
       <div className="card-header">
-        <p className="eyebrow">Formulario</p>
+        <p className="eyebrow">{tr('PlazaForm.formulario')}</p>
         <h2 className="card-title">
-          {usuario ? 'Detalle y Edición de Usuario' : 'Usuario'}
+          {usuario ? tr('UsuarioForm.detalle_y_edicion_de_usuario') : tr('DetalleReserva.usuario')}
         </h2>
         <p className="card-subtitle">
           {usuario
-            ? `ID #${usuario.id} — Modifica sus datos básicos o elimina el usuario.`
-            : 'Selecciona un usuario del listado para ver su detalle.'}
+            ? tr('UsuarioForm.id_modifica_sus_datos_basicos_o_elimina', { v0: usuario.id })
+            : tr('UsuarioForm.selecciona_un_usuario_del_listado_para_ver')}
         </p>
       </div>
 
@@ -70,14 +73,12 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
 
       {!usuario ? (
         <div className="empty-state">
-          No hay ningún usuario seleccionado. Haz clic en cualquiera de los usuarios del listado para visualizar sus datos.
-        </div>
+          {tr('UsuarioForm.no_hay_ningun_usuario_seleccionado_haz_clic') + ' '}</div>
       ) : (
         <form onSubmit={handleSubmit} className="form-grid">
           <div className="form-field">
             <label className="form-label" htmlFor="user-id">
-              ID de usuario
-            </label>
+              {tr('UsuarioForm.id_de_usuario') + ' '}</label>
             <input
               id="user-id"
               type="text"
@@ -89,21 +90,19 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
 
           <div className="form-field">
             <label className="form-label" htmlFor="user-rol">
-              Rol en el sistema
-            </label>
+              {tr('UsuarioForm.rol_en_el_sistema') + ' '}</label>
             <input
               id="user-rol"
               type="text"
               className="form-input"
-              value={usuario.esAdmin ? 'Administrador (Admin)' : 'Usuario estándar'}
+              value={usuario.esAdmin ? tr('UsuarioForm.administrador_admin') : tr('UsuarioForm.usuario_estandar')}
               disabled
             />
           </div>
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="user-name">
-              Nombre
-            </label>
+              {tr('MiPerfil.nombre') + ' '}</label>
             <input
               id="user-name"
               type="text"
@@ -116,8 +115,7 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="user-email">
-              Correo electrónico
-            </label>
+              {tr('IniciarSesion.correo_electronico') + ' '}</label>
             <input
               id="user-email"
               type="email"
@@ -130,13 +128,12 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="user-date">
-              Fecha de registro
-            </label>
+              {tr('ListaUsuarios.fecha_de_registro') + ' '}</label>
             <input
               id="user-date"
               type="text"
               className="form-input"
-              value={new Date(usuario.fechaCreacion).toLocaleString('es-ES')}
+              value={new Date(usuario.fechaCreacion).toLocaleString(locale())}
               disabled
             />
           </div>
@@ -148,15 +145,14 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
               onClick={onCancel}
               disabled={isSaving || isDeleting}
             >
-              Cancelar
-            </button>
+              {tr('MiPerfil.cancelar') + ' '}</button>
 
             <button
               type="submit"
               className="btn btn-primary"
               disabled={isSaving || isDeleting}
             >
-              {isSaving ? 'Guardando...' : 'Guardar cambios'}
+              {isSaving ? tr('perfil.guardando') : tr('MiPerfil.guardar_cambios')}
             </button>
 
             <button
@@ -165,7 +161,7 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
               onClick={handleDelete}
               disabled={isSaving || isDeleting}
             >
-              {isDeleting ? 'Eliminando...' : 'Eliminar usuario'}
+              {isDeleting ? tr('perfil.eliminando') : tr('UsuarioForm.eliminar_usuario')}
             </button>
           </div>
         </form>

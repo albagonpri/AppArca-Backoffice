@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr, locale } from '../../../presentacion/idioma';
 import React, { useEffect, useState } from 'react';
 import type { Reserva, EstadoReserva } from '../../../types/reserva.types.js';
 
@@ -13,10 +15,10 @@ interface ReservaFormProps {
 }
 
 const ESTADOS: { value: EstadoReserva; label: string }[] = [
-  { value: 'PENDIENTE', label: 'Pendiente' },
-  { value: 'CONFIRMADA', label: 'Confirmada' },
-  { value: 'COMPLETADA', label: 'Completada' },
-  { value: 'CANCELADA', label: 'Cancelada' },
+  { value: 'PENDIENTE', get label() { return tr('MisIngresos.pendiente'); } },
+  { value: 'CONFIRMADA', get label() { return tr('reserva.confirmada'); } },
+  { value: 'COMPLETADA', get label() { return tr('reserva.completada'); } },
+  { value: 'CANCELADA', get label() { return tr('reserva.cancelada'); } },
 ];
 
 export const ReservaForm: React.FC<ReservaFormProps> = ({
@@ -29,6 +31,7 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
   onDelete,
   onCancel,
 }) => {
+  useTranslation();
   const [estado, setEstado] = useState<EstadoReserva>('PENDIENTE');
 
   useEffect(() => {
@@ -48,7 +51,7 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
   const handleDelete = () => {
     if (!reserva) return;
     const confirmed = window.confirm(
-      `¿Estás seguro de que deseas eliminar permanentemente la reserva #${reserva.id}?`
+      tr('ReservaForm.estas_seguro_de_que_deseas_eliminar_permanentemente', { v0: reserva.id })
     );
     if (confirmed) {
       onDelete(reserva.id);
@@ -58,14 +61,14 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
   return (
     <section className="form-card">
       <div className="card-header">
-        <p className="eyebrow">Formulario</p>
+        <p className="eyebrow">{tr('PlazaForm.formulario')}</p>
         <h2 className="card-title">
-          {reserva ? 'Detalle y Estado de Reserva' : 'Reserva'}
+          {reserva ? tr('ReservaForm.detalle_y_estado_de_reserva') : tr('ReservaForm.reserva')}
         </h2>
         <p className="card-subtitle">
           {reserva
-            ? `Reserva #${reserva.id} — Modifica su estado o elimina el registro.`
-            : 'Selecciona una reserva del listado para ver su detalle.'}
+            ? tr('ReservaForm.reserva_modifica_su_estado_o_elimina_el', { v0: reserva.id })
+            : tr('ReservaForm.selecciona_una_reserva_del_listado_para_ver')}
         </p>
       </div>
 
@@ -74,14 +77,12 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
 
       {!reserva ? (
         <div className="empty-state">
-          No hay ninguna reserva seleccionada. Haz clic en cualquiera de las reservas de la derecha para consultar sus datos o cambiar su estado.
-        </div>
+          {tr('ReservaForm.no_hay_ninguna_reserva_seleccionada_haz_clic') + ' '}</div>
       ) : (
         <form onSubmit={handleSubmit} className="form-grid">
           <div className="form-field">
             <label className="form-label" htmlFor="reserva-id">
-              ID de Reserva
-            </label>
+              {tr('DetalleReserva.id_de_reserva') + ' '}</label>
             <input
               id="reserva-id"
               type="text"
@@ -93,8 +94,7 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
 
           <div className="form-field">
             <label className="form-label" htmlFor="reserva-estado">
-              Estado de la reserva
-            </label>
+              {tr('ReservaForm.estado_de_la_reserva') + ' '}</label>
             <select
               id="reserva-estado"
               className="form-select"
@@ -111,8 +111,7 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="reserva-usuario">
-              Usuario que realiza la reserva
-            </label>
+              {tr('ReservaForm.usuario_que_realiza_la_reserva') + ' '}</label>
             <input
               id="reserva-usuario"
               type="text"
@@ -124,8 +123,7 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="reserva-plaza">
-              Plaza reservada
-            </label>
+              {tr('ReservaForm.plaza_reservada') + ' '}</label>
             <input
               id="reserva-plaza"
               type="text"
@@ -137,39 +135,36 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
 
           <div className="form-field">
             <label className="form-label" htmlFor="reserva-inicio">
-              Fecha y hora de inicio
-            </label>
+              {tr('DetalleReserva.fecha_y_hora_de_inicio') + ' '}</label>
             <input
               id="reserva-inicio"
               type="text"
               className="form-input"
-              value={new Date(reserva.fechaInicio).toLocaleString('es-ES')}
+              value={new Date(reserva.fechaInicio).toLocaleString(locale())}
               disabled
             />
           </div>
 
           <div className="form-field">
             <label className="form-label" htmlFor="reserva-fin">
-              Fecha y hora de fin
-            </label>
+              {tr('DetalleReserva.fecha_y_hora_de_fin') + ' '}</label>
             <input
               id="reserva-fin"
               type="text"
               className="form-input"
-              value={new Date(reserva.fechaFin).toLocaleString('es-ES')}
+              value={new Date(reserva.fechaFin).toLocaleString(locale())}
               disabled
             />
           </div>
 
           <div className="form-field form-field--full">
             <label className="form-label" htmlFor="reserva-creacion">
-              Fecha de creación de la reserva
-            </label>
+              {tr('ReservaForm.fecha_de_creacion_de_la_reserva') + ' '}</label>
             <input
               id="reserva-creacion"
               type="text"
               className="form-input"
-              value={new Date(reserva.fechaCreacion).toLocaleString('es-ES')}
+              value={new Date(reserva.fechaCreacion).toLocaleString(locale())}
               disabled
             />
           </div>
@@ -181,15 +176,14 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
               onClick={onCancel}
               disabled={isSaving || isDeleting}
             >
-              Cancelar
-            </button>
+              {tr('MiPerfil.cancelar') + ' '}</button>
 
             <button
               type="submit"
               className="btn btn-primary"
               disabled={isSaving || isDeleting}
             >
-              {isSaving ? 'Guardando...' : 'Guardar estado'}
+              {isSaving ? tr('perfil.guardando') : tr('ReservaForm.guardar_estado')}
             </button>
 
             <button
@@ -198,7 +192,7 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
               onClick={handleDelete}
               disabled={isSaving || isDeleting}
             >
-              {isDeleting ? 'Eliminando...' : 'Eliminar reserva'}
+              {isDeleting ? tr('perfil.eliminando') : tr('ReservaForm.eliminar_reserva')}
             </button>
           </div>
         </form>

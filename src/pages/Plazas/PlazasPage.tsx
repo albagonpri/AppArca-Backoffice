@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr } from '../../presentacion/idioma';
 import React, { useEffect, useState } from "react";
 import { plazasService } from "../../services/plazas.service.js";
 import type { Plaza, ActualizarPlazaRequest } from "../../types/plaza.types.js";
@@ -5,6 +7,7 @@ import { PlazaForm } from "./components/PlazaForm.js";
 import { PlazaList } from "./components/PlazaList.js";
 
 export const PlazasPage: React.FC = () => {
+  useTranslation();
   const [plazas, setPlazas] = useState<Plaza[]>([]);
   const [selectedPlaza, setSelectedPlaza] = useState<Plaza | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -35,7 +38,7 @@ export const PlazasPage: React.FC = () => {
         setSelectedPlaza(updatedSelected || null);
       }
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al cargar la lista de plazas.");
+      setErrorMessage(err.message || tr('PlazasPage.error_al_cargar_la_lista_de_plazas'));
     } finally {
       setIsLoading(false);
     }
@@ -74,10 +77,10 @@ export const PlazasPage: React.FC = () => {
     setSuccessMessage("");
     try {
       const updated = await plazasService.actualizarPlaza(id, data);
-      setSuccessMessage("Plaza actualizada correctamente.");
+      setSuccessMessage(tr('PlazasPage.plaza_actualizada_correctamente'));
       await loadPlazas(currentPage, pageSize, updated.id);
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al actualizar la plaza.");
+      setErrorMessage(err.message || tr('PlazasPage.error_al_actualizar_la_plaza'));
     } finally {
       setIsSaving(false);
     }
@@ -89,12 +92,12 @@ export const PlazasPage: React.FC = () => {
     setSuccessMessage("");
     try {
       await plazasService.eliminarPlaza(id);
-      setSuccessMessage("Plaza eliminada correctamente.");
+      setSuccessMessage(tr('PlazasPage.plaza_eliminada_correctamente'));
       setSelectedPlaza(null);
       const targetPage = plazas.length === 1 && currentPage > 1 ? currentPage - 1 : currentPage;
       await loadPlazas(targetPage, pageSize);
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al eliminar la plaza.");
+      setErrorMessage(err.message || tr('PlazasPage.error_al_eliminar_la_plaza'));
     } finally {
       setIsDeleting(false);
     }

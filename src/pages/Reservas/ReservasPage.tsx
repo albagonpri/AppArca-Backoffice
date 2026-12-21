@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next';
+import { Lectura } from '../../presentacion/Lectura';
+import { tr } from '../../presentacion/idioma';
 import { CredencialReserva } from "./components/CredencialReserva.js";
 import React, { useEffect, useState } from "react";
 import { reservasService } from "../../services/reservas.service.js";
@@ -6,6 +9,7 @@ import { ReservaForm } from "./components/ReservaForm.js";
 import { ReservaList } from "./components/ReservaList.js";
 
 export const ReservasPage: React.FC = () => {
+  useTranslation();
   const [reservas, setReservas] = useState<Reserva[]>([]);
   const [selectedReserva, setSelectedReserva] = useState<Reserva | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -36,7 +40,7 @@ export const ReservasPage: React.FC = () => {
         setSelectedReserva(updatedSelected || null);
       }
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al cargar la lista de reservas.");
+      setErrorMessage(err.message || tr('ReservasPage.error_al_cargar_la_lista_de_reservas'));
     } finally {
       setIsLoading(false);
     }
@@ -75,10 +79,10 @@ export const ReservasPage: React.FC = () => {
     setSuccessMessage("");
     try {
       const updated = await reservasService.actualizarEstadoReserva(id, { estado });
-      setSuccessMessage("Estado de reserva actualizado correctamente.");
+      setSuccessMessage(tr('ReservasPage.estado_de_reserva_actualizado_correctamente'));
       await loadReservas(currentPage, pageSize, updated.id);
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al actualizar el estado de la reserva.");
+      setErrorMessage(err.message || tr('ReservasPage.error_al_actualizar_el_estado_de_la'));
     } finally {
       setIsSaving(false);
     }
@@ -90,12 +94,12 @@ export const ReservasPage: React.FC = () => {
     setSuccessMessage("");
     try {
       await reservasService.eliminarReserva(id);
-      setSuccessMessage("Reserva eliminada correctamente.");
+      setSuccessMessage(tr('ReservasPage.reserva_eliminada_correctamente'));
       setSelectedReserva(null);
       const targetPage = reservas.length === 1 && currentPage > 1 ? currentPage - 1 : currentPage;
       await loadReservas(targetPage, pageSize);
     } catch (err: any) {
-      setErrorMessage(err.message || "Error al eliminar la reserva.");
+      setErrorMessage(err.message || tr('ReservasPage.error_al_eliminar_la_reserva'));
     } finally {
       setIsDeleting(false);
     }
@@ -105,7 +109,7 @@ export const ReservasPage: React.FC = () => {
     <div className="page-container">
       <div className="page-layout">
         <aside className="page-form-col">
-          {selectedReserva?.requierePago ? <p className="item-card">Reserva con pago. Consulta su estado en Pagos.</p> : <ReservaForm
+          {selectedReserva?.requierePago ? <p className="item-card"><Lectura>{tr('ReservasPage.reserva_con_pago_consulta_su_estado_en')}</Lectura></p> : <ReservaForm
             reserva={selectedReserva}
             isSaving={isSaving}
             isDeleting={isDeleting}

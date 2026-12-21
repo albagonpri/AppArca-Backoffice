@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next';
+import { Lectura } from '../../presentacion/Lectura';
+import { estadoVisible, tr, locale } from '../../presentacion/idioma';
 import { useEffect, useState, type FormEvent } from 'react';
 import { apiClient } from '../../services/api.client';
 import type { RespuestaPaginada } from '../../types/paginacion.types';
@@ -5,29 +8,29 @@ import { Pagination } from '../../components/Pagination/Pagination';
 import './incidencias.css';
 
 const estados: Record<string, string> = {
-  PENDIENTE: 'Pendiente',
-  EN_REVISION: 'En revisión',
-  RESUELTA: 'Resuelta',
-  DESESTIMADA: 'Desestimada',
+  get PENDIENTE() { return tr('MisIngresos.pendiente'); },
+  get EN_REVISION() { return tr('MisIngresos.en_revision'); },
+  get RESUELTA() { return tr('IncidenciasPage.resuelta'); },
+  get DESESTIMADA() { return tr('IncidenciasPage.desestimada'); },
 };
 const motivos: Record<string, string> = {
-  ACCESO: 'Problema de acceso',
-  ANUNCIO: 'Información incorrecta',
-  CONDUCTA: 'Conducta inapropiada',
-  DANOS: 'Daños',
-  FRAUDE: 'Posible fraude',
-  OTRO: 'Otro motivo',
+  get ACCESO() { return tr('Denunciar.problema_de_acceso'); },
+  get ANUNCIO() { return tr('Denunciar.informacion_incorrecta'); },
+  get CONDUCTA() { return tr('Denunciar.conducta_inapropiada'); },
+  get DANOS() { return tr('Denunciar.danos'); },
+  get FRAUDE() { return tr('Denunciar.posible_fraude'); },
+  get OTRO() { return tr('Denunciar.otro_motivo'); },
 };
 const acciones: Record<string, string> = {
-  OBSERVACION: 'Añadir observación interna',
-  EN_REVISION: 'Pasar a revisión',
-  RESUELTA: 'Resolver incidencia',
-  DESESTIMADA: 'Desestimar denuncia',
-  BLOQUEAR: 'Bloquear usuario',
-  DESBLOQUEAR: 'Desbloquear usuario',
-  DESACTIVAR: 'Suspender plaza',
-  LEVANTAR_SUSPENSION: 'Levantar suspensión',
-  INVALIDAR: 'Invalidar PIN y QR',
+  get OBSERVACION() { return tr('IncidenciasPage.anadir_observacion_interna'); },
+  get EN_REVISION() { return tr('IncidenciasPage.pasar_a_revision'); },
+  get RESUELTA() { return tr('IncidenciasPage.resolver_incidencia'); },
+  get DESESTIMADA() { return tr('IncidenciasPage.desestimar_denuncia'); },
+  get BLOQUEAR() { return tr('IncidenciasPage.bloquear_usuario'); },
+  get DESBLOQUEAR() { return tr('IncidenciasPage.desbloquear_usuario'); },
+  get DESACTIVAR() { return tr('IncidenciasPage.suspender_plaza'); },
+  get LEVANTAR_SUSPENSION() { return tr('IncidenciasPage.levantar_suspension'); },
+  get INVALIDAR() { return tr('IncidenciasPage.invalidar_pin_y_qr'); },
 };
 interface Persona {
   id: number;
@@ -75,9 +78,10 @@ interface Ficha extends Resumen {
     motivo: string;
   }[];
 }
-const fecha = (valor: string) => new Date(valor).toLocaleString('es-ES');
+const fecha = (valor: string) => new Date(valor).toLocaleString(locale());
 
 function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
+  useTranslation();
   const [ficha, setFicha] = useState<Ficha>();
   const [version, setVersion] = useState(0);
   const [error, setError] = useState('');
@@ -110,13 +114,13 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
       actualizar();
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : 'No se pudo guardar la actuación.',
+        e instanceof Error ? e.message : tr('IncidenciasPage.no_se_pudo_guardar_la_actuacion'),
       );
     } finally {
       setOcupado(false);
     }
   }
-  if (!ficha) return <p role="status">{error || 'Cargando incidencia…'}</p>;
+  if (!ficha) return <p role="status">{error || tr('IncidenciasPage.cargando_incidencia')}</p>;
   const { denunciado, plaza, reserva, credencial } = ficha;
   const abierta = ['PENDIENTE', 'EN_REVISION'].includes(ficha.estado);
   const opciones = ['OBSERVACION'];
@@ -132,7 +136,7 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
   return (
     <article className="form-card incidencia-ficha">
       <h2 className="card-title">
-        Incidencia #{id} · {estados[ficha.estado]}
+        {tr('IncidenciasPage.incidencia')}{id} · {estados[ficha.estado]}
       </h2>
       <p>
         {fecha(ficha.fecha)} · {motivos[ficha.motivo]}
@@ -140,30 +144,29 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
       <p className="incidencia-texto">{ficha.descripcion}</p>
       {denunciado && (
         <p>
-          Usuario #{denunciado.id} · {denunciado.nombre} · {denunciado.correo} ·{' '}
-          {denunciado.bloqueadoEn ? 'Bloqueado' : 'Activo'}
+          {tr('IncidenciasPage.usuario')}{denunciado.id} · {denunciado.nombre} · {denunciado.correo} ·{' '}
+          {denunciado.bloqueadoEn ? tr('IncidenciasPage.bloqueado') : tr('IncidenciasPage.activo')}
         </p>
       )}
       {plaza && (
         <p>
-          Plaza #{plaza.id} · {plaza.titulo} · {plaza.direccion} ·{' '}
-          {plaza.suspendidaEn ? 'Suspendida desde ' + fecha(plaza.suspendidaEn) : plaza.disponible ? 'Disponible' : 'Inactiva'} · Propietario{' '}
+          {tr('IncidenciasPage.plaza')}{plaza.id} · {plaza.titulo} · {plaza.direccion} ·{' '}
+          {plaza.suspendidaEn ? (tr('IncidenciasPage.suspendida_desde') + ' ') + fecha(plaza.suspendidaEn) : plaza.disponible ? tr('CalendarioHorario.disponible') : tr('IncidenciasPage.inactiva')} {tr('IncidenciasPage.propietario')}{' '}
           {plaza.propietario.nombre}
         </p>
       )}
       {reserva && (
         <p>
-          Reserva #{reserva.id} · {reserva.estado} · {reserva.plaza.titulo} ·{' '}
-          {fecha(reserva.fechaInicio)} – {fecha(reserva.fechaFin)} ·
-          Credenciales {credencial?.estado}
+          {tr('Denunciar.reserva')}{reserva.id} · {estadoVisible(reserva.estado)} · {reserva.plaza.titulo} ·{' '}
+          {fecha(reserva.fechaInicio)} – {fecha(reserva.fechaFin)} {tr('IncidenciasPage.credenciales') + ' '}{estadoVisible(credencial?.estado)}
         </p>
       )}
       {ficha.relacionadas.length > 0 && (
         <details>
-          <summary>Otras reservas relacionadas</summary>
+          <summary>{tr('IncidenciasPage.otras_reservas_relacionadas')}</summary>
           {ficha.relacionadas.map((r) => (
             <p key={r.id}>
-              #{r.id} · {r.plaza.titulo} · {r.estado} · {fecha(r.fechaInicio)} –{' '}
+              #{r.id} · {r.plaza.titulo} · {estadoVisible(r.estado)} · {fecha(r.fechaInicio)} –{' '}
               {fecha(r.fechaFin)}
             </p>
           ))}
@@ -171,13 +174,12 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
       )}
       {ficha.resolucion && (
         <p>
-          <strong>Resolución</strong> · {ficha.resolucion}
+          <strong>{tr('IncidenciasPage.resolucion')}</strong> · {ficha.resolucion}
         </p>
       )}
       <form onSubmit={guardar} className="form-grid">
         <label className="form-field">
-          Actuación
-          <select
+          {tr('IncidenciasPage.actuacion') + ' '}<select
             className="form-select"
             value={accion}
             disabled={ocupado}
@@ -192,8 +194,8 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
         </label>
         <label className="form-field">
           {accion === 'OBSERVACION'
-            ? 'Observación interna'
-            : 'Motivo o resolución'}
+            ? tr('IncidenciasPage.observacion_interna')
+            : tr('IncidenciasPage.motivo_o_resolucion')}
           <textarea
             className="form-textarea"
             required
@@ -216,8 +218,8 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
           {acciones[accion]}
         </button>
       </form>
-      <h3>Historial de actuaciones</h3>
-      {ficha.actuaciones.length === 0 && <p>Sin actuaciones.</p>}
+      <h3>{tr('IncidenciasPage.historial_de_actuaciones')}</h3>
+      {ficha.actuaciones.length === 0 && <p>{tr('IncidenciasPage.sin_actuaciones')}</p>}
       {ficha.actuaciones.map((a) => (
         <section key={a.id}>
           <strong>{acciones[a.accion]}</strong>
@@ -232,6 +234,7 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
 }
 
 export function IncidenciasPage() {
+  useTranslation();
   const [consulta, setConsulta] = useState('');
   const [pagina, setPagina] = useState(1);
   const [seleccion, setSeleccion] = useState<number>();
@@ -275,21 +278,21 @@ export function IncidenciasPage() {
   }
   return (
     <div className="page-container incidencias">
-      <h1 className="card-title">Incidencias</h1>
+      <h1 className="card-title">{tr('Topbar.incidencias')}</h1>
       <form className="incidencia-filtros" onSubmit={filtrar}>
         {Object.entries({
           estado: estados,
           motivo: motivos,
-          tipo: { PLAZA: 'Plaza', USUARIO: 'Usuario' },
+          tipo: { PLAZA: tr('MisIngresos.plaza'), USUARIO: tr('DetalleReserva.usuario') },
         }).map(([clave, lista]) => (
           <label className="form-field" key={clave}>
             {clave === 'estado'
-              ? 'Estado'
+              ? tr('MisReservas.estado_2')
               : clave === 'tipo'
-                ? 'Tipo'
-                : 'Motivo'}
+                ? tr('IncidenciasPage.tipo')
+                : tr('Denunciar.motivo')}
             <select name={clave} className="form-select">
-              <option value="">Todos</option>
+              <option value="">{tr('PagosPage.todos')}</option>
               {Object.entries(lista).map(([k, v]) => (
                 <option key={k} value={k}>
                   {v}
@@ -299,10 +302,9 @@ export function IncidenciasPage() {
           </label>
         ))}
         <label className="form-field">
-          Fecha
-          <input className="form-input" type="date" name="fecha" />
+          {tr('EditorHorario.fecha') + ' '}<input className="form-input" type="date" name="fecha" />
         </label>
-        <button className="btn btn-primary">Filtrar</button>
+        <button className="btn btn-primary">{tr('IncidenciasPage.filtrar')}</button>
       </form>
       <div className="page-layout">
         <section className="list-card">
@@ -311,7 +313,7 @@ export function IncidenciasPage() {
             <>
               <div className="list-items">
                 {!datos.data.length && (
-                  <p>No hay incidencias con estos filtros.</p>
+                  <p><Lectura>{tr('IncidenciasPage.no_hay_incidencias_con_estos_filtros')}</Lectura></p>
                 )}
                 {datos.data.map((r) => (
                   <button
@@ -322,7 +324,7 @@ export function IncidenciasPage() {
                     onClick={() => setSeleccion(r.id)}
                   >
                     <strong>
-                      #{r.id} · {r.plaza ? 'Plaza' : 'Usuario'} ·{' '}
+                      #{r.id} · {r.plaza ? tr('MisIngresos.plaza') : tr('DetalleReserva.usuario')} ·{' '}
                       {r.plaza?.titulo || r.denunciado?.nombre}
                     </strong>
                     <span>
