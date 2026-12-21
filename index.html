@@ -2,6 +2,22 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <style>html[data-tema="oscuro"]{background:#091c29;color-scheme:dark}</style>
+    <script>
+      (() => {
+        let tema = 'SISTEMA';
+        try {
+          const clave = 'apparca_admin_token';
+          const token = localStorage.getItem(clave);
+          if (token) {
+            const id = JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub;
+            if (Number.isInteger(id)) tema = JSON.parse(localStorage.getItem(clave+':presentacion:'+id))?.tema || tema;
+          }
+        } catch { /* La sesión se comprueba al iniciar React. */ }
+        if (tema === 'OSCURO' || (tema === 'SISTEMA' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.dataset.tema = 'oscuro';
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com">

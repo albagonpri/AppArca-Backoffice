@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr } from '../../presentacion/idioma';
 import { apiClient } from '../../services/api.client.js';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
@@ -5,6 +7,7 @@ import { useAuth } from '../../context/AuthContext.js';
 import './Topbar.css';
 
 export const Topbar: React.FC = () => {
+  useTranslation();
   const { usuario, logout } = useAuth();
 
   const [pendientes, setPendientes] = React.useState<number>();
@@ -35,58 +38,53 @@ export const Topbar: React.FC = () => {
         <div className="topbar__brand">
           <div className="topbar__logo">AA</div>
           <div className="topbar__brand-text">
-            <h1>AppArca Backoffice</h1>
-            <span>Administración de la plataforma</span>
+            <h1>{tr('Topbar.apparca_backoffice')}</h1>
+            <span>{tr('Topbar.administracion_de_la_plataforma')}</span>
           </div>
         </div>
 
-        <nav className="topbar__nav" aria-label="Navegación principal">
+        <nav className="topbar__nav" aria-label={tr('Topbar.navegacion_principal')}>
           <NavLink
             to="/usuarios"
             className={({ isActive }) =>
               `topbar__link ${isActive ? 'active' : ''}`
             }
           >
-            Usuarios
-          </NavLink>
+            {tr('Topbar.usuarios') + ' '}</NavLink>
           <NavLink
             to="/plazas"
             className={({ isActive }) =>
               `topbar__link ${isActive ? 'active' : ''}`
             }
           >
-            Plazas
-          </NavLink>
+            {tr('Topbar.plazas') + ' '}</NavLink>
           <NavLink
             to="/reservas"
             className={({ isActive }) =>
               `topbar__link ${isActive ? 'active' : ''}`
             }
           >
-            Reservas
-          </NavLink>
-          <NavLink to="/pagos" className={({isActive})=>'topbar__link'+(isActive?' active':'')}>Pagos</NavLink>
+            {tr('Topbar.reservas') + ' '}</NavLink>
+          <NavLink to="/pagos" className={({isActive})=>'topbar__link'+(isActive?' active':'')}>{tr('Topbar.pagos')}</NavLink>
           <NavLink to="/resenas" className={({ isActive }) => `topbar__link ${isActive ? 'active' : ''}`}>
-            Reseñas
-          </NavLink>
+            {tr('Topbar.resenas') + ' '}</NavLink>
           <NavLink to="/incidencias" className={({ isActive }) => `topbar__link ${isActive ? 'active' : ''}`}>
-            Incidencias {pendientes !== undefined && <span aria-label={pendientes + ' pendientes'}>({pendientes})</span>}
+            {tr('Topbar.incidencias') + ' '}{pendientes !== undefined && <span aria-label={tr('Topbar.pendientes') + ' ' + pendientes}>({pendientes})</span>}
           </NavLink>
         </nav>
 
         <div className="topbar__user">
-          <div className="topbar__user-info">
-            <span className="topbar__user-name">{usuario?.nombre || 'Administrador'}</span>
+          <NavLink to="/mi-perfil" className="topbar__user-info" title={tr("perfil.cuenta")}>
+            <span className="topbar__user-name">{usuario?.nombre || tr('Topbar.administrador')}</span>
             <span className="topbar__user-badge">Admin</span>
-          </div>
+          </NavLink>
           <button
             type="button"
             className="topbar__logout-btn"
             onClick={logout}
-            title="Cerrar sesión"
+            title={tr('MiPerfil.cerrar_sesion')}
           >
-            Cerrar sesión
-          </button>
+            {tr('MiPerfil.cerrar_sesion') + ' '}</button>
         </div>
       </div>
     </header>

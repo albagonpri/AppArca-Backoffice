@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { tr } from '../presentacion/idioma';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { authService } from '../services/auth.service.js';
 import type { UsuarioAuth } from '../types/auth.types.js';
@@ -17,6 +19,7 @@ const TOKEN_KEY = 'apparca_admin_token';
 const USER_KEY = 'apparca_admin_user';
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  useTranslation();
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY));
   const [usuario, setUsuario] = useState<UsuarioAuth | null>(() => {
     const raw = localStorage.getItem(USER_KEY);
@@ -34,6 +37,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUsuario(null);
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
+    window.dispatchEvent(new Event('apparca_auth_change'));
   };
 
   useEffect(() => {
@@ -74,12 +78,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const response = await authService.login({ correo, contrasena });
 
     if (!response.usuario.esAdmin) {
-      throw new Error('Acceso no autorizado: esta cuenta no dispone de permisos de administrador.');
+      throw new Error(tr('AuthContext.acceso_no_autorizado_esta_cuenta_no_dispone'));
     }
 
     setToken(response.token);
     setUsuario(response.usuario);
     localStorage.setItem(TOKEN_KEY, response.token);
+    window.dispatchEvent(new Event('apparca_auth_change'));
     localStorage.setItem(USER_KEY, JSON.stringify(response.usuario));
   };
 

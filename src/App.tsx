@@ -1,5 +1,6 @@
 import { IncidenciasPage } from './pages/Incidencias/IncidenciasPage.js';
 import { PagosPage } from './pages/PagosPage.js';
+import { Panel } from './presentacion/Panel';
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.js';
@@ -33,6 +34,7 @@ export const App: React.FC = () => {
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
               <Route path="/" element={<Navigate to="/usuarios" replace />} />
+              <Route path="/mi-perfil" element={<div className="page-container"><Panel /></div>} />
               <Route path="/usuarios" element={<UsuariosPage />} />
               <Route path="/plazas" element={<PlazasPage />} />
               <Route path="/pagos" element={<PagosPage />} />
