@@ -3,13 +3,13 @@ import type { Reserva, EstadoReserva, ActualizarEstadoReservaRequest } from "../
 import type { RespuestaPaginada, PaginacionParams } from "../types/paginacion.types.js";
 
 export const reservasService = {
-  async getReservas(params?: PaginacionParams & { estado?: EstadoReserva }): Promise<RespuestaPaginada<Reserva>> {
+  async getReservas(params?: PaginacionParams & { estado?: EstadoReserva }, signal?: AbortSignal): Promise<RespuestaPaginada<Reserva>> {
     const query = new URLSearchParams();
     if (params?.page) query.append("page", params.page.toString());
     if (params?.limit) query.append("limit", params.limit.toString());
     if (params?.estado) query.append("estado", params.estado);
     const qs = query.toString() ? `?${query.toString()}` : "";
-    return apiClient<RespuestaPaginada<Reserva>>(`/admin/reservas${qs}`);
+    return apiClient<RespuestaPaginada<Reserva>>(`/admin/reservas${qs}`, { signal });
   },
 
   async getReservaById(id: number): Promise<Reserva> {

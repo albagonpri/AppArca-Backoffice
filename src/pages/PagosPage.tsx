@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Lectura } from '../presentacion/Lectura';
 import { estadoVisible, tr, locale } from '../presentacion/idioma';
-import { useState, useEffect } from "react";
+import { useConsulta } from '../useConsulta.js';
+import { useState, useEffect, useCallback } from "react";
 import { Pagination } from "../components/Pagination/Pagination.js";
 import { apiClient } from "../services/api.client.js";
 import type { RespuestaPaginada } from "../types/paginacion.types.js";
@@ -54,29 +55,27 @@ const estados = [
 
 export function PagosPage() {
   useTranslation();
-  const [datos, mostrar] = useState<RespuestaPaginada<Pago>>();
-  const [error, fallo] = useState("");
+  const [ahora, actualizarHora] = useState(Date.now);
+  const [errorDevolucion, fallo] = useState("");
   const [pagina, ir] = useState(1);
   const [filtros, filtrar] = useState("");
   const [version, recargar] = useState(0);
   const [ocupado, enCurso] = useState(false);
+  const consulta = useCallback((signal: AbortSignal) =>
+    apiClient<RespuestaPaginada<Pago>>("/admin/pagos?page=" + pagina + "&" + filtros, { signal }),
+    [pagina, filtros],
+  );
+  const resultado = useConsulta(consulta, version);
+  const datos = resultado?.datos;
+  const error = resultado?.fallo ? tr('PagosPage.no_se_han_podido_consultar_los_pagos') : errorDevolucion;
   useEffect(() => {
-    const control = new AbortController();
-    mostrar(undefined);
-    fallo("");
-    apiClient<RespuestaPaginada<Pago>>(
-      "/admin/pagos?page=" + pagina + "&" + filtros,
-      { signal: control.signal },
-    )
-      .then((r) => {
-        if (!control.signal.aborted) mostrar(r);
-      })
-      .catch(() => {
-        if (!control.signal.aborted)
-          fallo(tr('PagosPage.no_se_han_podido_consultar_los_pagos'));
-      });
-    return () => control.abort();
-  }, [pagina, filtros, version]);
+    const proxima = Math.min(...(datos?.data ?? [])
+      .filter(p => p.intent && !p.reembolso && !p.reserva.continuidad)
+      .map(p => Date.parse(p.reserva.fechaFin)).filter(fin => fin > ahora));
+    if (!Number.isFinite(proxima)) return;
+    const reloj = window.setTimeout(() => actualizarHora(Date.now()), Math.min(2147483647, Math.max(0, proxima - Date.now())));
+    return () => window.clearTimeout(reloj);
+  }, [datos, ahora]);
   async function devolver(p: Pago) {
     if (
       !window.confirm(
@@ -91,6 +90,7 @@ export function PagosPage() {
     enCurso(true);
     try {
       await apiClient("/admin/pagos/" + p.id + "/devolver", { method: "POST" });
+      fallo("");
       recargar((n) => n + 1);
     } catch {
       fallo(
@@ -125,6 +125,7 @@ export function PagosPage() {
                 query.set(k, dia.toISOString());
               } else query.set(k, String(v));
             }
+            fallo("");
             ir(1);
             filtrar(query.toString());
             recargar((n) => n + 1);
@@ -235,7 +236,7 @@ export function PagosPage() {
                     ["APROBADO", "REVISION"].includes(p.estado) &&
                     (p.reserva.estado === "CANCELADA" ||
                       (!p.reserva.continuidad &&
-                        Date.parse(p.reserva.fechaFin) <= Date.now())) && (
+                        Date.parse(p.reserva.fechaFin) <= ahora)) && (
                       <button
                         className="btn btn-danger-outline"
                         disabled={ocupado}
@@ -256,7 +257,7 @@ export function PagosPage() {
             currentPage={pagina}
             totalPages={datos.meta.totalPages}
             totalItems={datos.meta.total}
-            onPageChange={ir}
+            onPageChange={p => { fallo(""); ir(p); }}
           />
         )}
       </section>

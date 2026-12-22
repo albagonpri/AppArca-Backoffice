@@ -1,19 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { tr } from '../presentacion/idioma';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { authService } from '../services/auth.service.js';
 import type { UsuarioAuth } from '../types/auth.types.js';
-
-interface AuthContextType {
-  usuario: UsuarioAuth | null;
-  token: string | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  login: (correo: string, contrasena: string) => Promise<void>;
-  logout: () => void;
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+import { AuthContext } from './useAuth.js';
 
 const TOKEN_KEY = 'apparca_admin_token';
 const USER_KEY = 'apparca_admin_user';
@@ -41,14 +31,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
+    const control = new AbortController();
+    const { signal } = control;
     const verifySession = async () => {
+      if (signal.aborted) return;
       if (!token) {
         setIsLoading(false);
         return;
       }
 
       try {
-        const perfil = await authService.obtenerPerfil();
+        const perfil = await authService.obtenerPerfil(signal);
+        if (signal.aborted) return;
         if (!perfil.esAdmin) {
           logout();
         } else {
@@ -56,13 +50,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           localStorage.setItem(USER_KEY, JSON.stringify(perfil));
         }
       } catch {
-        logout();
+        if (!signal.aborted) logout();
       } finally {
-        setIsLoading(false);
+        if (!signal.aborted) setIsLoading(false);
       }
     };
 
-    verifySession();
+    queueMicrotask(verifySession);
 
     const handleUnauthorized = () => {
       logout();
@@ -70,6 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     window.addEventListener('auth:unauthorized', handleUnauthorized);
     return () => {
+      control.abort();
       window.removeEventListener('auth:unauthorized', handleUnauthorized);
     };
   }, [token]);
@@ -103,11 +98,3 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     </AuthContext.Provider>
   );
 };
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth debe ser utilizado dentro de un AuthProvider');
-  }
-  return context;
-}

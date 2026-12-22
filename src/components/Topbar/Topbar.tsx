@@ -3,7 +3,7 @@ import { tr } from '../../presentacion/idioma';
 import { apiClient } from '../../services/api.client.js';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.js';
+import { useAuth } from '../../context/useAuth.js';
 import './Topbar.css';
 
 export const Topbar: React.FC = () => {

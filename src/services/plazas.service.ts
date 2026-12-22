@@ -3,12 +3,12 @@ import type { Plaza, ActualizarPlazaRequest } from "../types/plaza.types.js";
 import type { RespuestaPaginada, PaginacionParams } from "../types/paginacion.types.js";
 
 export const plazasService = {
-  async getPlazas(params?: PaginacionParams): Promise<RespuestaPaginada<Plaza>> {
+  async getPlazas(params?: PaginacionParams, signal?: AbortSignal): Promise<RespuestaPaginada<Plaza>> {
     const query = new URLSearchParams();
     if (params?.page) query.append("page", params.page.toString());
     if (params?.limit) query.append("limit", params.limit.toString());
     const qs = query.toString() ? `?${query.toString()}` : "";
-    return apiClient<RespuestaPaginada<Plaza>>(`/admin/plazas${qs}`);
+    return apiClient<RespuestaPaginada<Plaza>>(`/admin/plazas${qs}`, { signal });
   },
 
   async getPlazaById(id: number): Promise<Plaza> {

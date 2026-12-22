@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { tr } from '../../presentacion/idioma';
 import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.js';
+import { useAuth } from '../../context/useAuth.js';
 
 interface ProtectedRouteProps {
   children?: React.ReactNode;

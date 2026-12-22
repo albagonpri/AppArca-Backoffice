@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { tr } from '../../presentacion/idioma';
-import React, { useEffect, useState } from "react";
+import { useListado } from '../../useConsulta.js';
+import React, { useState } from "react";
 import { plazasService } from "../../services/plazas.service.js";
 import type { Plaza, ActualizarPlazaRequest } from "../../types/plaza.types.js";
 import { PlazaForm } from "./components/PlazaForm.js";
@@ -8,56 +9,15 @@ import { PlazaList } from "./components/PlazaList.js";
 
 export const PlazasPage: React.FC = () => {
   useTranslation();
-  const [plazas, setPlazas] = useState<Plaza[]>([]);
-  const [selectedPlaza, setSelectedPlaza] = useState<Plaza | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const {
+    filas: plazas, seleccionada: selectedPlaza, seleccionar: setSelectedPlaza,
+    isLoading, fallo, currentPage, pageSize, totalItems, totalPages,
+    handlePageChange, handlePageSizeChange, recargar,
+  } = useListado(plazasService.getPlazas);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [successMessage, setSuccessMessage] = useState<string>("");
-
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(10);
-  const [totalItems, setTotalItems] = useState<number>(0);
-  const [totalPages, setTotalPages] = useState<number>(1);
-
-  const loadPlazas = async (page = currentPage, limit = pageSize, selectIdAfterLoad?: number) => {
-    setIsLoading(true);
-    try {
-      const resp = await plazasService.getPlazas({ page, limit });
-      setPlazas(resp.data);
-      setTotalItems(resp.meta.total);
-      setTotalPages(resp.meta.totalPages);
-      setCurrentPage(resp.meta.page);
-
-      if (selectIdAfterLoad) {
-        const found = resp.data.find((p) => p.id === selectIdAfterLoad);
-        setSelectedPlaza(found || null);
-      } else if (selectedPlaza) {
-        const updatedSelected = resp.data.find((p) => p.id === selectedPlaza.id);
-        setSelectedPlaza(updatedSelected || null);
-      }
-    } catch (err: any) {
-      setErrorMessage(err.message || tr('PlazasPage.error_al_cargar_la_lista_de_plazas'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadPlazas(currentPage, pageSize);
-  }, []);
-
-  const handlePageChange = (newPage: number) => {
-    setCurrentPage(newPage);
-    loadPlazas(newPage, pageSize);
-  };
-
-  const handlePageSizeChange = (newSize: number) => {
-    setPageSize(newSize);
-    setCurrentPage(1);
-    loadPlazas(1, newSize);
-  };
 
   const handleSelectPlaza = (plaza: Plaza) => {
     setSelectedPlaza(plaza);
@@ -78,7 +38,7 @@ export const PlazasPage: React.FC = () => {
     try {
       const updated = await plazasService.actualizarPlaza(id, data);
       setSuccessMessage(tr('PlazasPage.plaza_actualizada_correctamente'));
-      await loadPlazas(currentPage, pageSize, updated.id);
+      recargar(currentPage, updated.id);
     } catch (err: any) {
       setErrorMessage(err.message || tr('PlazasPage.error_al_actualizar_la_plaza'));
     } finally {
@@ -95,7 +55,7 @@ export const PlazasPage: React.FC = () => {
       setSuccessMessage(tr('PlazasPage.plaza_eliminada_correctamente'));
       setSelectedPlaza(null);
       const targetPage = plazas.length === 1 && currentPage > 1 ? currentPage - 1 : currentPage;
-      await loadPlazas(targetPage, pageSize);
+      recargar(targetPage);
     } catch (err: any) {
       setErrorMessage(err.message || tr('PlazasPage.error_al_eliminar_la_plaza'));
     } finally {
@@ -107,11 +67,11 @@ export const PlazasPage: React.FC = () => {
     <div className="page-container">
       <div className="page-layout">
         <aside className="page-form-col">
-          <PlazaForm
+          <PlazaForm key={"formulario-" + (selectedPlaza?.id ?? "sin-seleccion")}
             plaza={selectedPlaza}
             isSaving={isSaving}
             isDeleting={isDeleting}
-            errorMessage={errorMessage}
+            errorMessage={errorMessage || (fallo && (fallo.message || tr('PlazasPage.error_al_cargar_la_lista_de_plazas'))) || ''}
             successMessage={successMessage}
             onSave={handleSave}
             onDelete={handleDelete}

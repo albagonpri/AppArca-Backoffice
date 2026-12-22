@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { tr } from '../../../presentacion/idioma';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import type { Plaza, ActualizarPlazaRequest, DificultadEntrada } from '../../../types/plaza.types.js';
 
 interface PlazaFormProps {
@@ -40,42 +40,16 @@ export const PlazaForm: React.FC<PlazaFormProps> = ({
   onCancel,
 }) => {
   useTranslation();
-  const [titulo, setTitulo] = useState('');
-  const [descripcion, setDescripcion] = useState('');
-  const [precioHora, setPrecioHora] = useState<number>(0);
-  const [largo, setLargo] = useState<number>(0);
-  const [ancho, setAncho] = useState<number>(0);
-  const [disponible, setDisponible] = useState(true);
-  const [tieneCamaras, setTieneCamaras] = useState(false);
-  const [entradaDificil, setEntradaDificil] = useState(false);
-  const [dificultadesEntrada, setDificultadesEntrada] = useState<DificultadEntrada[]>([]);
-  const [descripcionEntrada, setDescripcionEntrada] = useState('');
-
-  useEffect(() => {
-    if (plaza) {
-      setTitulo(plaza.titulo || '');
-      setDescripcion(plaza.descripcion || '');
-      setPrecioHora(Number(plaza.modalidadAlquiler === "MENSUAL" ? plaza.precioMensual : plaza.precioHora));
-      setLargo(plaza.largo ?? 0);
-      setAncho(plaza.ancho ?? 0);
-      setDisponible(plaza.disponible ?? true);
-      setTieneCamaras(plaza.tieneCamaras ?? false);
-      setEntradaDificil(plaza.entradaDificil ?? false);
-      setDificultadesEntrada(plaza.dificultadesEntrada || []);
-      setDescripcionEntrada(plaza.descripcionEntrada || '');
-    } else {
-      setTitulo('');
-      setDescripcion('');
-      setPrecioHora(0);
-      setLargo(0);
-      setAncho(0);
-      setDisponible(true);
-      setTieneCamaras(false);
-      setEntradaDificil(false);
-      setDificultadesEntrada([]);
-      setDescripcionEntrada('');
-    }
-  }, [plaza]);
+  const [titulo, setTitulo] = useState(plaza?.titulo || '');
+  const [descripcion, setDescripcion] = useState(plaza?.descripcion || '');
+  const [precioHora, setPrecioHora] = useState<number>(plaza ? Number(plaza.modalidadAlquiler === "MENSUAL" ? plaza.precioMensual : plaza.precioHora) : 0);
+  const [largo, setLargo] = useState<number>(plaza?.largo ?? 0);
+  const [ancho, setAncho] = useState<number>(plaza?.ancho ?? 0);
+  const [disponible, setDisponible] = useState(plaza?.disponible ?? true);
+  const [tieneCamaras, setTieneCamaras] = useState(plaza?.tieneCamaras ?? false);
+  const [entradaDificil, setEntradaDificil] = useState(plaza?.entradaDificil ?? false);
+  const [dificultadesEntrada, setDificultadesEntrada] = useState<DificultadEntrada[]>(plaza?.dificultadesEntrada || []);
+  const [descripcionEntrada, setDescripcionEntrada] = useState(plaza?.descripcionEntrada || '');
 
   const handleToggleDificultad = (dif: DificultadEntrada) => {
     setDificultadesEntrada((prev) =>

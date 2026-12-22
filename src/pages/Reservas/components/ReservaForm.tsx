@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { tr, locale } from '../../../presentacion/idioma';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import type { Reserva, EstadoReserva } from '../../../types/reserva.types.js';
 
 interface ReservaFormProps {
@@ -32,15 +32,7 @@ export const ReservaForm: React.FC<ReservaFormProps> = ({
   onCancel,
 }) => {
   useTranslation();
-  const [estado, setEstado] = useState<EstadoReserva>('PENDIENTE');
-
-  useEffect(() => {
-    if (reserva) {
-      setEstado(reserva.estado);
-    } else {
-      setEstado('PENDIENTE');
-    }
-  }, [reserva]);
+  const [estado, setEstado] = useState<EstadoReserva>(reserva?.estado ?? 'PENDIENTE');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

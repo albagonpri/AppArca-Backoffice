@@ -3,7 +3,7 @@ import { Lectura } from '../../presentacion/Lectura';
 import { tr } from '../../presentacion/idioma';
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.js';
+import { useAuth } from '../../context/useAuth.js';
 import './LoginPage.css';
 
 export const LoginPage: React.FC = () => {

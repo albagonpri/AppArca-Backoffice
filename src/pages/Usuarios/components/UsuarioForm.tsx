@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { tr, locale } from '../../../presentacion/idioma';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import type { Usuario } from '../../../types/usuario.types.js';
 
 interface UsuarioFormProps {
@@ -25,18 +25,8 @@ export const UsuarioForm: React.FC<UsuarioFormProps> = ({
   onCancel,
 }) => {
   useTranslation();
-  const [nombre, setNombre] = useState('');
-  const [correo, setCorreo] = useState('');
-
-  useEffect(() => {
-    if (usuario) {
-      setNombre(usuario.nombre || '');
-      setCorreo(usuario.correo || '');
-    } else {
-      setNombre('');
-      setCorreo('');
-    }
-  }, [usuario]);
+  const [nombre, setNombre] = useState(usuario?.nombre || '');
+  const [correo, setCorreo] = useState(usuario?.correo || '');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

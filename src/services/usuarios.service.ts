@@ -3,12 +3,12 @@ import type { Usuario, ActualizarUsuarioRequest } from "../types/usuario.types.j
 import type { RespuestaPaginada, PaginacionParams } from "../types/paginacion.types.js";
 
 export const usuariosService = {
-  async getUsuarios(params?: PaginacionParams): Promise<RespuestaPaginada<Usuario>> {
+  async getUsuarios(params?: PaginacionParams, signal?: AbortSignal): Promise<RespuestaPaginada<Usuario>> {
     const query = new URLSearchParams();
     if (params?.page) query.append("page", params.page.toString());
     if (params?.limit) query.append("limit", params.limit.toString());
     const qs = query.toString() ? `?${query.toString()}` : "";
-    return apiClient<RespuestaPaginada<Usuario>>(`/admin/usuarios${qs}`);
+    return apiClient<RespuestaPaginada<Usuario>>(`/admin/usuarios${qs}`, { signal });
   },
 
   async getUsuarioById(id: number): Promise<Usuario> {

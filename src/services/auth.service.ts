@@ -9,7 +9,7 @@ export const authService = {
     });
   },
 
-  async obtenerPerfil(): Promise<UsuarioAuth> {
-    return apiClient<UsuarioAuth>('/auth/perfil');
+  async obtenerPerfil(signal?: AbortSignal): Promise<UsuarioAuth> {
+    return apiClient<UsuarioAuth>('/auth/perfil', {signal});
   },
 };

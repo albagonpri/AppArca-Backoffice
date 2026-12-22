@@ -30,11 +30,16 @@ export function CredencialReserva({ id }: { id: number }) {
 
   useEffect(() => {
     const solicitud = new AbortController();
-    apiClient<Estado>(endpoint, { signal: solicitud.signal })
-      .then(setEstado)
-      .catch((err: Error) => {
-        if (!solicitud.signal.aborted) setError(err.message);
-      });
+    const { signal } = solicitud;
+    queueMicrotask(async () => {
+      if (signal.aborted) return;
+      try {
+        const datos = await apiClient<Estado>(endpoint, { signal });
+        if (!signal.aborted) setEstado(datos);
+      } catch (err) {
+        if (!signal.aborted && err instanceof Error) setError(err.message);
+      }
+    });
     return () => solicitud.abort();
   }, [endpoint]);
 
