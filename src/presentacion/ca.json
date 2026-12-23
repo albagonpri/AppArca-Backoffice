@@ -1,4 +1,8 @@
 {
+  "push": {
+    "denunciante": "S’avisarà qui ha presentat la denúncia. L’avís push només s’enviarà si s’ha activat i no inclourà el motiu.",
+    "propietario": "S’avisarà el propietari de la plaça. L’avís push només s’enviarà si s’ha activat i no inclourà el motiu."
+  },
   "zbe": {
     "titulo": "Zones de baixes emissions",
     "menu": "ZBE",

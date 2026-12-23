@@ -1,4 +1,8 @@
 {
+  "push": {
+    "denunciante": "Se avisará a quien presentó la denuncia. El aviso push solo se enviará si lo ha activado y no incluirá el motivo.",
+    "propietario": "Se avisará al propietario de la plaza. El aviso push solo se enviará si lo ha activado y no incluirá el motivo."
+  },
   "zbe": {
     "titulo": "Zonas de bajas emisiones",
     "menu": "ZBE",

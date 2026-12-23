@@ -192,6 +192,9 @@ function Detalle({ id, actualizar }: { id: number; actualizar: () => void }) {
             ))}
           </select>
         </label>
+        {['RESUELTA', 'DESESTIMADA', 'DESACTIVAR', 'LEVANTAR_SUSPENSION'].includes(accion) && (
+          <p role="status"><Lectura>{tr(['RESUELTA', 'DESESTIMADA'].includes(accion) ? 'push.denunciante' : 'push.propietario')}</Lectura></p>
+        )}
         <label className="form-field">
           {(accion === 'BLOQUEAR' || accion === 'DESBLOQUEAR') && (
             <small>{tr('BloqueoUsuario.efecto')}</small>

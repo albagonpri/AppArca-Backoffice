@@ -1,4 +1,8 @@
 {
+  "push": {
+    "denunciante": "The person who filed the report will be notified. Push alerts are sent only if enabled and will not include the reason.",
+    "propietario": "The owner of the parking space will be notified. Push alerts are sent only if enabled and will not include the reason."
+  },
   "zbe": {
     "titulo": "Low emission zones",
     "menu": "LEZ",
