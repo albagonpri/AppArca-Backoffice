@@ -8,6 +8,11 @@ import { AuthContext } from './useAuth.js';
 const TOKEN_KEY = 'apparca_admin_token';
 const USER_KEY = 'apparca_admin_user';
 
+// Limita también la sesión persistida si una respuesta futura contiene campos de más.
+function datosPublicos({ id, nombre, correo, esAdmin }: UsuarioAuth): UsuarioAuth {
+  return { id, nombre, correo, esAdmin };
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   useTranslation();
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY));
@@ -15,7 +20,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const raw = localStorage.getItem(USER_KEY);
     if (!raw) return null;
     try {
-      return JSON.parse(raw);
+      return datosPublicos(JSON.parse(raw));
     } catch {
       return null;
     }
@@ -41,7 +46,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       try {
-        const perfil = await authService.obtenerPerfil(signal);
+        const perfil = datosPublicos(await authService.obtenerPerfil(signal));
         if (signal.aborted) return;
         if (!perfil.esAdmin) {
           logout();
@@ -77,10 +82,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     setToken(response.token);
-    setUsuario(response.usuario);
+    const perfil = datosPublicos(response.usuario);
+    setUsuario(perfil);
     localStorage.setItem(TOKEN_KEY, response.token);
     window.dispatchEvent(new Event('apparca_auth_change'));
-    localStorage.setItem(USER_KEY, JSON.stringify(response.usuario));
+    localStorage.setItem(USER_KEY, JSON.stringify(perfil));
   };
 
   return (
